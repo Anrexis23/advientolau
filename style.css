@@ -375,6 +375,41 @@ main {
 	background: url(https://assets.codepen.io/567707/background-xmas-pattern-2.jpg) center center / cover;
 }
 
+/* Botón de música */
+.music-btn {
+	position: fixed;
+	bottom: 16px;
+	left: 16px;
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	border: 3px solid var(--gold);
+	background: var(--beige);
+	color: var(--red);
+	font-size: 1.4rem;
+	cursor: pointer;
+	z-index: 40;
+	box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.music-btn:hover {
+	transform: scale(1.1);
+	box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+}
+
+@media (max-width: 40rem) {
+	.music-btn {
+		width: 44px;
+		height: 44px;
+		font-size: 1.2rem;
+		bottom: 10px;
+		left: 10px;
+	}
+}
+
 /* Foto circular en la esquina */
 .corner-photo {
 	position: fixed;

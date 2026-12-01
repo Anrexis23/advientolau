@@ -196,6 +196,35 @@ document.addEventListener("keydown", (e) => {
   });
 })();
 
+// Música de fondo
+(function () {
+  const audio = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+  if (!audio || !btn) return;
+  let playing = false;
+
+  function update() {
+    btn.textContent = playing ? "🎵" : "🔇";
+  }
+
+  // Intento de autoplay (navegadores suelen bloquearlo sin interacción)
+  audio.volume = 0.5;
+  audio.play().then(() => { playing = true; update(); }).catch(() => { playing = false; update(); });
+
+  btn.addEventListener("click", () => {
+    if (playing) {
+      audio.pause();
+      playing = false;
+    } else {
+      audio.play().then(() => { playing = true; }).catch(() => { playing = false; });
+    }
+    update();
+  });
+
+  audio.addEventListener("play", () => { playing = true; update(); });
+  audio.addEventListener("pause", () => { playing = false; update(); });
+})();
+
 // Emojis flotantes de fondo (navidad + corazones)
 (function () {
   const emojis = ["🎄", "❄️", "⭐", "♥", "❤️", "🎁", "✨", "🎅"];
