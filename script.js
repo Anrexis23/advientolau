@@ -205,10 +205,11 @@ document.addEventListener("keydown", (e) => {
 
   function update() {
     btn.textContent = playing ? "🎵" : "🔇";
+    btn.classList.toggle("playing", playing);
   }
 
   // Intento de autoplay (navegadores suelen bloquearlo sin interacción)
-  audio.volume = 0.5;
+  audio.volume = 0.45;
   audio.play().then(() => { playing = true; update(); }).catch(() => { playing = false; update(); });
 
   btn.addEventListener("click", () => {
@@ -216,13 +217,14 @@ document.addEventListener("keydown", (e) => {
       audio.pause();
       playing = false;
     } else {
-      audio.play().then(() => { playing = true; }).catch(() => { playing = false; });
+      audio.play().then(() => { playing = true; }).catch((e) => { console.warn("No se pudo reproducir", e); playing = false; });
     }
     update();
   });
 
   audio.addEventListener("play", () => { playing = true; update(); });
   audio.addEventListener("pause", () => { playing = false; update(); });
+  audio.addEventListener("error", (e) => { console.warn("Error de audio", e); });
 })();
 
 // Emojis flotantes de fondo (navidad + corazones)
