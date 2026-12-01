@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario de Adviento 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Castoro&family=Ultra&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="context">
+    <h1>Calendario de Adviento</h1>
+    <p class="name">♥ LAUREN ♥</p>
+    <p class="subtitle">Con cariño, para ti 🎁</p>
+    <p class="hint">Haz clic en cada día para abrir su sorpresa. Los días futuros se desbloquean cuando llegue su fecha.</p>
+  </aside>
+
+  <main id="calendar">
+    <!-- 24 días se generan con JS -->
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-close aria-label="Cerrar">×</button>
+      <div class="modal-day" id="modal-day"></div>
+      <h2 id="modal-title">Día</h2>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="storyModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-story></div>
+    <div class="modal-card story-card" role="dialog" aria-modal="true" aria-labelledby="story-title">
+      <button class="modal-close" data-close-story aria-label="Cerrar">×</button>
+      <h2 id="story-title">📖 Relato corto de Hans Christian Andersen</h2>
+      <div class="story-text" id="story-text"></div>
+    </div>
+  </div>
+
+  <img class="corner-photo" src="foto.png" alt="Foto" />
+
+  <footer>
+    <p>Hecho con cariño 💛</p>
+    <p class="brand">© 2026 Wabi®</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
