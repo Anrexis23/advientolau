@@ -30,6 +30,20 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 2) {
+    return {
+      day,
+      title: "Día 2",
+      blocks: [
+        {
+          roblox: true,
+          amount: "840 Robux",
+          title: "Premios que vale la pena compartir",
+          note: "Pregunta a Wabi el código",
+        },
+      ],
+    };
+  }
   return {
     day,
     title: `Día ${day}`,
@@ -116,6 +130,14 @@ function renderBlock(b, day) {
   if (b.book) {
     const idx = STORY_STORE.push(b.text) - 1;
     return `<div class="modal-block"><button class="book-btn" type="button" onclick="openStory(${idx})"><span class="book-icon">📖</span><span class="book-label">${b.label}</span></button></div>`;
+  }
+  if (b.roblox) {
+    return `<div class="modal-block"><div class="roblox-card">
+      <div class="roblox-logo"><span class="roblox-mark">R</span></div>
+      <div class="roblox-title">${b.title}</div>
+      <div class="roblox-amount">${b.amount}</div>
+      <div class="roblox-note">${b.note}</div>
+    </div></div>`;
   }
   if (b.card) {
     return `<div class="modal-block"><div class="gift-card"><div class="gift-emoji">${b.emoji}</div><div class="gift-title">${b.title}</div><div class="gift-brand">${b.brand}</div><div class="gift-note">Vale por un pedido a Wabi 💛</div></div></div>`;
