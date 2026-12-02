@@ -45,6 +45,19 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 3) {
+    return {
+      day,
+      title: "Día 3",
+      blocks: [
+        {
+          image: "google%20musiclab.png",
+          caption: "Chrome Music Lab es un sitio de Google para experimentar con la música: puedes crear canciones, ritmos, melodías y sonidos de forma visual y muy fácil. Es ideal para jugar un rato y descubrir tu lado musical. 🎶",
+          link: { url: "https://musiclab.chromeexperiments.com/", label: "Ir a jugar" },
+        },
+      ],
+    };
+  }
   return {
     day,
     title: `Día ${day}`,
