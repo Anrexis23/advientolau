@@ -86,7 +86,8 @@ DAYS.forEach(d => {
   const locked = d.day > limit;
   if (locked) sq.classList.add("locked");
   if (opened.has(d.day)) sq.classList.add("opened");
-  sq.innerHTML = `<span>${d.day}</span><span class="opened-badge" aria-label="Ya abierto">✓</span>`;
+  const badge = d.day === 1 ? `<span class="opened-badge" aria-label="Ya abierto">✓</span>` : "";
+  sq.innerHTML = `<span>${d.day}</span>${badge}`;
   sq.addEventListener("click", () => openDay(d.day));
   sq.addEventListener("mouseenter", playTick);
   sq.addEventListener("touchstart", playTick, { passive: true });
@@ -133,7 +134,9 @@ function renderBlock(b, day) {
   }
   if (b.roblox) {
     return `<div class="modal-block"><div class="roblox-card">
+      <div class="roblox-gift">🎁 TARJETA DE REGALO</div>
       <div class="roblox-logo"><span class="roblox-mark">R</span></div>
+      <div class="roblox-brand">ROBLOX</div>
       <div class="roblox-title">${b.title}</div>
       <div class="roblox-amount">${b.amount}</div>
       <div class="roblox-note">${b.note}</div>

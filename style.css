@@ -646,6 +646,20 @@ main {
 	transform: skewX(-25deg);
 	animation: giftShine 3.5s ease-in-out infinite;
 }
+.roblox-gift {
+	font-size: 0.75rem;
+	letter-spacing: 0.12em;
+	color: #ffd24a;
+	margin-bottom: 0.7rem;
+	text-transform: uppercase;
+}
+.roblox-brand {
+	font-family: "Ultra", serif;
+	font-size: 0.9rem;
+	letter-spacing: 0.2em;
+	color: #e2231a;
+	margin-bottom: 0.3rem;
+}
 .roblox-logo {
 	width: 64px;
 	height: 64px;
