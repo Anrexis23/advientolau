@@ -72,10 +72,17 @@ DAYS.forEach(d => {
   const locked = d.day > limit;
   if (locked) sq.classList.add("locked");
   if (opened.has(d.day)) sq.classList.add("opened");
-  sq.innerHTML = `<span>${d.day}</span>`;
+  sq.innerHTML = `<span>${d.day}</span><span class="opened-badge" aria-label="Ya abierto">✓</span>`;
   sq.addEventListener("click", () => openDay(d.day));
   calendar.appendChild(sq);
 });
+
+function markOpened(day, save = true) {
+  opened.add(day);
+  if (save) saveOpened(opened);
+  const sq = calendar.querySelector(`.square[data-day="${day}"]`);
+  if (sq) sq.classList.add("opened");
+}
 
 const modal = document.getElementById("modal");
 const modalDay = document.getElementById("modal-day");
@@ -110,10 +117,7 @@ function openDay(day) {
     modalContent.innerHTML = `<p class="modal-locked">🔒 Aún no es el día ${day}. Vuelve el ${day} de diciembre. ✨</p>`;
   } else {
     modalContent.innerHTML = data.blocks.map(b => renderBlock(b, day)).join("");
-    opened.add(day);
-    saveOpened(opened);
-    const sq = calendar.querySelector(`.square[data-day="${day}"]`);
-    if (sq) sq.classList.add("opened");
+    markOpened(day);
   }
 
   modal.classList.add("open");
