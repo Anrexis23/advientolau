@@ -36,6 +36,10 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       title: "Día 2",
       blocks: [
         {
+          image: "dia2.jpeg",
+          caption: "Una foto puede traerte semanas de recuerdos",
+        },
+        {
           roblox: true,
           amount: "840 Robux",
           title: "Premios que vale la pena compartir",
