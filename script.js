@@ -1,4 +1,12 @@
 // Calendario de Adviento - lógica
+// ---------------------------------------------------------------------------
+// DÍA QUE BRILLA (para cambiar fácilmente en el futuro):
+//   "auto"  -> brilla el día actual según la fecha
+//   1..24   -> brilla ese día fijo
+//   null    -> sin brillo
+const HIGHLIGHT_DAY = "auto";
+// ---------------------------------------------------------------------------
+
 // Edita aquí el contenido de cada día (placeholders por ahora).
 const DAYS = Array.from({ length: 24 }, (_, i) => {
   const day = i + 1;
@@ -80,6 +88,15 @@ function unlockedUpTo() {
   return Math.min(now.getDate(), 24);
 }
 
+function getHighlightDay() {
+  if (HIGHLIGHT_DAY === "auto") {
+    const now = new Date();
+    if (now.getMonth() !== 11) return null; // fuera de diciembre no brilla ninguno
+    return Math.min(now.getDate(), 24);
+  }
+  return typeof HIGHLIGHT_DAY === "number" ? HIGHLIGHT_DAY : null;
+}
+
 const storageKey = "advent-opened";
 function loadOpened() {
   try { return new Set(JSON.parse(localStorage.getItem(storageKey) || "[]")); }
@@ -100,14 +117,49 @@ DAYS.forEach(d => {
   sq.dataset.day = d.day;
   const locked = d.day > limit;
   if (locked) sq.classList.add("locked");
+  if (d.day === getHighlightDay()) sq.classList.add("current");
   if (opened.has(d.day)) sq.classList.add("opened");
   const badge = d.day === 1 ? `<span class="opened-badge" aria-label="Ya abierto">✓</span>` : "";
   sq.innerHTML = `<span>${d.day}</span>${badge}`;
-  sq.addEventListener("click", () => openDay(d.day));
+  sq.addEventListener("click", () => animateOpen(d.day, sq));
   sq.addEventListener("mouseenter", playTick);
   sq.addEventListener("touchstart", playTick, { passive: true });
   calendar.appendChild(sq);
 });
+
+// Animación al abrir un día: la caja hace un pequeño "pop" y salen destellos
+function animateOpen(day, sq) {
+  if (sq.classList.contains("opening")) return;
+  sq.classList.add("opening");
+  setTimeout(() => sq.classList.remove("opening"), 420);
+  if (!sq.classList.contains("locked")) spawnSparkles(sq);
+  setTimeout(() => openDay(day), 240);
+}
+
+function spawnSparkles(sq) {
+  const rect = sq.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  lanzarDestellos(cx, cy, 12);
+}
+
+function lanzarDestellos(cx, cy, count) {
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement("span");
+    s.className = "spark";
+    s.textContent = Math.random() > 0.5 ? "✦" : "♥";
+    s.style.left = cx + "px";
+    s.style.top = cy + "px";
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 40 + Math.random() * 80;
+    s.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+    s.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+    s.style.color = Math.random() > 0.5 ? "#ffd24a" : "#bea35c";
+    s.style.fontSize = (0.8 + Math.random() * 0.8) + "rem";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 750);
+  }
+}
 
 // Sonidito corto al pasar el mouse por un cuadrito (Web Audio, sin archivo)
 let audioCtx = null;
