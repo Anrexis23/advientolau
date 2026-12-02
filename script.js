@@ -74,8 +74,31 @@ DAYS.forEach(d => {
   if (opened.has(d.day)) sq.classList.add("opened");
   sq.innerHTML = `<span>${d.day}</span><span class="opened-badge" aria-label="Ya abierto">✓</span>`;
   sq.addEventListener("click", () => openDay(d.day));
+  sq.addEventListener("mouseenter", playTick);
+  sq.addEventListener("touchstart", playTick, { passive: true });
   calendar.appendChild(sq);
 });
+
+// Sonidito corto al pasar el mouse por un cuadrito (Web Audio, sin archivo)
+let audioCtx = null;
+function playTick() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, t);
+    osc.frequency.exponentialRampToValueAtTime(1320, t + 0.05);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.06, t + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + 0.1);
+  } catch (_) {}
+}
 
 function markOpened(day, save = true) {
   opened.add(day);
