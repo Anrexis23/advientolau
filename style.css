@@ -701,6 +701,24 @@ main {
 	padding: 0.35rem 0.9rem;
 	color: #f2e7d1;
 }
+.roblox-redeem {
+	display: block;
+	margin: 0.9rem auto 0;
+	width: fit-content;
+	padding: 0.55rem 1.6rem;
+	background: #e2231a;
+	color: #fff;
+	font-family: "Ultra", serif;
+	font-size: 0.95rem;
+	text-decoration: none;
+	border-radius: 8px;
+	box-shadow: 0 0 16px rgba(226,35,26,0.7);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.roblox-redeem:hover {
+	transform: translateY(-2px) scale(1.05);
+	box-shadow: 0 0 24px rgba(226,35,26,0.95);
+}
 
 /* Botón libro */
 .book-btn {

@@ -40,6 +40,7 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           amount: "840 Robux",
           title: "Premios que vale la pena compartir",
           note: "Pregunta a Wabi el código",
+          redeemUrl: "https://www.roblox.com/redeem",
         },
       ],
     };
@@ -140,6 +141,7 @@ function renderBlock(b, day) {
       <div class="roblox-title">${b.title}</div>
       <div class="roblox-amount">${b.amount}</div>
       <div class="roblox-note">${b.note}</div>
+      ${b.redeemUrl ? `<a class="roblox-redeem" href="${b.redeemUrl}" target="_blank" rel="noopener">Canjear</a>` : ""}
     </div></div>`;
   }
   if (b.card) {
