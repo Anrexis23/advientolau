@@ -89,14 +89,14 @@ function playTick() {
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = "sine";
-    osc.frequency.setValueAtTime(880, t);
-    osc.frequency.exponentialRampToValueAtTime(1320, t + 0.05);
+    osc.frequency.setValueAtTime(260, t);
+    osc.frequency.exponentialRampToValueAtTime(150, t + 0.08);
     gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.06, t + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    gain.gain.exponentialRampToValueAtTime(0.08, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
     osc.connect(gain).connect(audioCtx.destination);
     osc.start(t);
-    osc.stop(t + 0.1);
+    osc.stop(t + 0.15);
   } catch (_) {}
 }
 
