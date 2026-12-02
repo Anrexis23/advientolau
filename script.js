@@ -89,8 +89,8 @@ function playTick() {
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = "sine";
-    osc.frequency.setValueAtTime(260, t);
-    osc.frequency.exponentialRampToValueAtTime(150, t + 0.08);
+    osc.frequency.setValueAtTime(340, t);
+    osc.frequency.exponentialRampToValueAtTime(210, t + 0.08);
     gain.gain.setValueAtTime(0.0001, t);
     gain.gain.exponentialRampToValueAtTime(0.08, t + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
