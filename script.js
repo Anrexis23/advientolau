@@ -119,8 +119,7 @@ DAYS.forEach(d => {
   if (locked) sq.classList.add("locked");
   if (d.day === getHighlightDay()) sq.classList.add("current");
   if (opened.has(d.day)) sq.classList.add("opened");
-  const badge = d.day === 1 ? `<span class="opened-badge" aria-label="Ya abierto">✓</span>` : "";
-  sq.innerHTML = `<span>${d.day}</span>${badge}`;
+  sq.innerHTML = `<span>${d.day}</span><span class="opened-badge" aria-label="Ya abierto">✓</span>`;
   sq.addEventListener("click", () => animateOpen(d.day, sq));
   sq.addEventListener("mouseenter", playTick);
   sq.addEventListener("touchstart", playTick, { passive: true });
