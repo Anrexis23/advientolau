@@ -90,6 +90,11 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
               caption: "Zoomquilt es una obra de arte infinita: una imagen que se acerca sin parar y va revelando mundos y personajes surrealistas. Es hipnótica y relajante; puedes dejar que avance sola y perderte en el zoom. 🌀",
               link: { url: "https://zoomquilt.org/", label: "Ir a jugar" },
             },
+            {
+              collectible: true,
+              image: "Vaquita.png",
+              label: "Regalo especial coleccionable",
+            },
           ],
         },
       ],
@@ -222,6 +227,22 @@ const modalTitle = document.getElementById("modal-title");
 const modalContent = document.getElementById("modal-content");
 
 function renderBlock(b, day) {
+  if (b.collectible) {
+    return `<div class="modal-block">
+      <div class="collectible" data-collectible role="button" tabindex="0" aria-label="${b.label}">
+        <div class="collectible-inner">
+          <div class="collectible-face collectible-front">
+            <div class="collectible-icon">🐄</div>
+            <p class="collectible-label">${b.label}</p>
+            <span class="collectible-hint">Toca para abrir ✨</span>
+          </div>
+          <div class="collectible-face collectible-back">
+            <img src="${b.image}" alt="Vaquita" />
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
   if (b.poem) {
     const idx = STORY_STORE.push(b.text) - 1;
     return `<div class="modal-block poem-block">
@@ -286,6 +307,7 @@ function openDay(day) {
   } else {
     modalContent.innerHTML = data.blocks.map(b => renderBlock(b, day)).join("");
     initQuestionBlocks();
+    initCollectibles();
     markOpened(day);
   }
 
@@ -298,6 +320,24 @@ function closeModal() {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+}
+
+function initCollectibles() {
+  document.querySelectorAll("[data-collectible]").forEach(card => {
+    const flip = () => {
+      if (card.classList.contains("flipped")) return;
+      card.classList.add("flipped");
+      const r = card.getBoundingClientRect();
+      lanzarDestellos(r.left + r.width / 2, r.top + r.height / 2, 20);
+    };
+    card.addEventListener("click", flip);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        flip();
+      }
+    });
+  });
 }
 
 function initQuestionBlocks() {
