@@ -750,6 +750,9 @@ main {
 	animation: pop 0.35s ease;
 }
 .question-reveal .modal-block {
+	margin-bottom: 2rem;
+}
+.question-reveal .modal-block:last-child {
 	margin-bottom: 0;
 }
 
