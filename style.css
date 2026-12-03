@@ -728,6 +728,13 @@ main {
 	font-family: "Ultra", serif;
 	animation: pop 0.3s ease;
 }
+.question-reveal {
+	margin-top: 1rem;
+	animation: pop 0.35s ease;
+}
+.question-reveal .modal-block {
+	margin-bottom: 0;
+}
 
 /* Tarjeta Roblox */
 .roblox-card {

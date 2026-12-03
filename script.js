@@ -74,9 +74,13 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       blocks: [
         {
           question: true,
-          text: "¿Me quieres o no me quieres?",
+          text: "¿Me quieres?",
           yes: "Sí",
           no: "No",
+          reveal: {
+            image: "",
+            caption: "Aquí irá algo especial para ti. Reemplaza este texto con tu mensaje, recuerdo o sorpresa. 🎁",
+          },
         },
       ],
     };
@@ -209,6 +213,9 @@ const modalContent = document.getElementById("modal-content");
 
 function renderBlock(b, day) {
   if (b.question) {
+    const revealHtml = b.reveal
+      ? `<div class="question-reveal" hidden>${renderBlock(b.reveal, day)}</div>`
+      : "";
     return `<div class="modal-block"><div class="question-block" data-question>
       <p class="question-text">${b.text}</p>
       <div class="question-buttons">
@@ -216,6 +223,7 @@ function renderBlock(b, day) {
         <button type="button" class="btn-no">${b.no}</button>
       </div>
       <p class="question-answer" hidden></p>
+      ${revealHtml}
     </div></div>`;
   }
   if (b.book) {
@@ -330,9 +338,19 @@ function initQuestionBlocks() {
 
     yesBtn.addEventListener("click", () => {
       answer.hidden = false;
-      answer.textContent = "¡Sabía que sí! ❤️";
+      answer.textContent = ":3";
+      yesBtn.disabled = true;
+      noBtn.disabled = true;
       const rect = yesBtn.getBoundingClientRect();
       lanzarDestellos(rect.left + rect.width / 2, rect.top, 18);
+      setTimeout(() => {
+        const qText = block.querySelector(".question-text");
+        const qButtons = block.querySelector(".question-buttons");
+        const reveal = block.querySelector(".question-reveal");
+        if (qText) qText.style.display = "none";
+        if (qButtons) qButtons.style.display = "none";
+        if (reveal) reveal.hidden = false;
+      }, 800);
     });
   });
 }
