@@ -676,6 +676,23 @@ main {
 	text-align: center;
 }
 
+/* Bloque de poema */
+.poem-block {
+	text-align: center;
+}
+.poem-block img {
+	width: 100%;
+	border-radius: 8px;
+	border: 2px solid var(--gold);
+	margin-bottom: 0.6rem;
+}
+.poem-title {
+	font-family: "Ultra", serif;
+	font-size: 1.35rem;
+	color: var(--red-dark-shade);
+	margin: 0.4rem 0 0.9rem;
+}
+
 /* Pregunta interactiva */
 .question-block {
 	position: relative;

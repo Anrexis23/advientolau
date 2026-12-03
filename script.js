@@ -78,8 +78,11 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           yes: "Sí",
           no: "No",
           reveal: {
-            image: "",
-            caption: "Aquí irá algo especial para ti. Reemplaza este texto con tu mensaje, recuerdo o sorpresa. 🎁",
+            poem: true,
+            image: "ftdia3.jpeg",
+            title: "Tus ojos",
+            label: "Abrir poema",
+            text: "Aquí irá el poema. (Pendiente de escribir)",
           },
         },
       ],
@@ -212,6 +215,16 @@ const modalTitle = document.getElementById("modal-title");
 const modalContent = document.getElementById("modal-content");
 
 function renderBlock(b, day) {
+  if (b.poem) {
+    const idx = STORY_STORE.push(b.text) - 1;
+    return `<div class="modal-block poem-block">
+      <img src="${b.image}" alt="${b.title}" onerror="this.style.display='none'" />
+      <h3 class="poem-title">${b.title}</h3>
+      <button class="book-btn" type="button" data-story-title="${b.title}" onclick="openStory(${idx}, this.dataset.storyTitle)">
+        <span class="book-icon">📖</span><span class="book-label">${b.label}</span>
+      </button>
+    </div>`;
+  }
   if (b.question) {
     const revealHtml = b.reveal
       ? `<div class="question-reveal" hidden>${renderBlock(b.reveal, day)}</div>`
@@ -228,7 +241,7 @@ function renderBlock(b, day) {
   }
   if (b.book) {
     const idx = STORY_STORE.push(b.text) - 1;
-    return `<div class="modal-block"><button class="book-btn" type="button" onclick="openStory(${idx})"><span class="book-icon">📖</span><span class="book-label">${b.label}</span></button></div>`;
+    return `<div class="modal-block"><button class="book-btn" type="button" data-story-title="${b.label}" onclick="openStory(${idx}, this.dataset.storyTitle)"><span class="book-icon">📖</span><span class="book-label">${b.label}</span></button></div>`;
   }
   if (b.roblox) {
     return `<div class="modal-block"><div class="roblox-card">
@@ -357,9 +370,11 @@ function initQuestionBlocks() {
 
 const storyModal = document.getElementById("storyModal");
 const storyText = document.getElementById("story-text");
+const storyTitle = document.getElementById("story-title");
 
-function openStory(idx) {
+function openStory(idx, title) {
   const text = STORY_STORE[idx] || "";
+  storyTitle.textContent = "📖 " + (title || "Relato corto de Hans Christian Andersen");
   storyText.innerHTML = text.split("\n\n").map(p => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
   storyModal.classList.add("open");
   storyModal.setAttribute("aria-hidden", "false");
