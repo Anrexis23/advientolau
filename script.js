@@ -77,13 +77,20 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           text: "¿Me quieres?",
           yes: "Sí",
           no: "No",
-          reveal: {
-            poem: true,
-            image: "ftdia3.jpeg",
-            title: "Tus ojos",
-            label: "Abrir poema",
-            text: "En tus ojos duerme el universo,\nel brillo de estrellas lejanas,\nla profundidad de los mares\ny el misterio de mil mañanas.\n\nTu mirada, poema sin palabras,\nque atraviesa el alma en silencio;\ndos luceros en la penumbra,\ndos mundos donde me pierdo.\n\nEn cada parpadeo descubro\nun horizonte desconocido;\ny entre tanta inmensidad,\nencuentro mi propio destino.\n\nQue nunca se apague su luz,\nni se extinga su resplandor;\npues en tus ojos encuentro\nmi refugio y mi razón.",
-          },
+          reveal: [
+            {
+              poem: true,
+              image: "ftdia3.jpeg",
+              title: "Tus ojos",
+              label: "Abrir poema",
+              text: "En tus ojos duerme el universo,\nel brillo de estrellas lejanas,\nla profundidad de los mares\ny el misterio de mil mañanas.\n\nTu mirada, poema sin palabras,\nque atraviesa el alma en silencio;\ndos luceros en la penumbra,\ndos mundos donde me pierdo.\n\nEn cada parpadeo descubro\nun horizonte desconocido;\ny entre tanta inmensidad,\nencuentro mi propio destino.\n\nQue nunca se apague su luz,\nni se extinga su resplandor;\npues en tus ojos encuentro\nmi refugio y mi razón.",
+            },
+            {
+              image: "fotojuegodia3.png",
+              caption: "Zoomquilt es una obra de arte infinita: una imagen que se acerca sin parar y va revelando mundos y personajes surrealistas. Es hipnótica y relajante; puedes dejar que avance sola y perderte en el zoom. 🌀",
+              link: { url: "https://zoomquilt.org/", label: "Ir a jugar" },
+            },
+          ],
         },
       ],
     };
@@ -226,8 +233,9 @@ function renderBlock(b, day) {
     </div>`;
   }
   if (b.question) {
-    const revealHtml = b.reveal
-      ? `<div class="question-reveal" hidden>${renderBlock(b.reveal, day)}</div>`
+    const reveals = Array.isArray(b.reveal) ? b.reveal : (b.reveal ? [b.reveal] : []);
+    const revealHtml = reveals.length
+      ? `<div class="question-reveal" hidden>${reveals.map(r => renderBlock(r, day)).join("")}</div>`
       : "";
     return `<div class="modal-block"><div class="question-block" data-question>
       <p class="question-text">${b.text}</p>
