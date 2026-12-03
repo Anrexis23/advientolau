@@ -676,6 +676,59 @@ main {
 	text-align: center;
 }
 
+/* Pregunta interactiva */
+.question-block {
+	position: relative;
+	min-height: 230px;
+	text-align: center;
+	padding: 1rem 0.5rem;
+	overflow: hidden;
+}
+.question-text {
+	font-family: "Ultra", serif;
+	font-size: 1.2rem;
+	color: var(--red-dark-shade);
+	margin: 0 0 1.4rem;
+	line-height: 1.35;
+}
+.question-buttons {
+	display: flex;
+	justify-content: center;
+	gap: 1rem;
+}
+.btn-yes,
+.btn-no {
+	font-family: "Castoro", serif;
+	font-size: 1.05rem;
+	padding: 0.55rem 1.8rem;
+	border-radius: 10px;
+	cursor: pointer;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-yes {
+	background: #2e7d32;
+	color: #fff;
+	border: 2px solid #1b5e20;
+	box-shadow: 0 4px 12px rgba(46,125,50,0.35);
+}
+.btn-yes:hover {
+	transform: scale(1.08);
+	box-shadow: 0 6px 18px rgba(46,125,50,0.5);
+}
+.btn-no {
+	background: #fff;
+	color: var(--red);
+	border: 2px solid var(--red);
+	box-shadow: 0 4px 12px rgba(180,29,29,0.25);
+}
+.question-answer {
+	margin-top: 1.2rem;
+	font-size: 1.15rem;
+	color: #2e7d32;
+	font-family: "Ultra", serif;
+	animation: pop 0.3s ease;
+}
+
 /* Tarjeta Roblox */
 .roblox-card {
 	position: relative;

@@ -67,6 +67,20 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 3) {
+    return {
+      day,
+      title: "Día 3",
+      blocks: [
+        {
+          question: true,
+          text: "¿Me quieres o no me quieres?",
+          yes: "Sí",
+          no: "No",
+        },
+      ],
+    };
+  }
   return {
     day,
     title: `Día ${day}`,
@@ -194,6 +208,16 @@ const modalTitle = document.getElementById("modal-title");
 const modalContent = document.getElementById("modal-content");
 
 function renderBlock(b, day) {
+  if (b.question) {
+    return `<div class="modal-block"><div class="question-block" data-question>
+      <p class="question-text">${b.text}</p>
+      <div class="question-buttons">
+        <button type="button" class="btn-yes">${b.yes}</button>
+        <button type="button" class="btn-no">${b.no}</button>
+      </div>
+      <p class="question-answer" hidden></p>
+    </div></div>`;
+  }
   if (b.book) {
     const idx = STORY_STORE.push(b.text) - 1;
     return `<div class="modal-block"><button class="book-btn" type="button" onclick="openStory(${idx})"><span class="book-icon">📖</span><span class="book-label">${b.label}</span></button></div>`;
@@ -232,6 +256,7 @@ function openDay(day) {
     modalContent.innerHTML = `<p class="modal-locked">🔒 Aún no es el día ${day}. Vuelve el ${day} de diciembre. ✨</p>`;
   } else {
     modalContent.innerHTML = data.blocks.map(b => renderBlock(b, day)).join("");
+    initQuestionBlocks();
     markOpened(day);
   }
 
@@ -244,6 +269,72 @@ function closeModal() {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+}
+
+function initQuestionBlocks() {
+  document.querySelectorAll("[data-question]").forEach(block => {
+    const noBtn = block.querySelector(".btn-no");
+    const yesBtn = block.querySelector(".btn-yes");
+    const answer = block.querySelector(".question-answer");
+    if (!noBtn || !yesBtn) return;
+
+    let moved = false;
+    let lastMove = 0;
+
+    function evade(e) {
+      const now = Date.now();
+      if (now - lastMove < 100) return;
+      lastMove = now;
+
+      const box = block.getBoundingClientRect();
+      const bw = noBtn.offsetWidth || 70;
+      const bh = noBtn.offsetHeight || 40;
+
+      if (!moved) {
+        noBtn.style.position = "absolute";
+        noBtn.style.width = bw + "px";
+        noBtn.style.height = bh + "px";
+        moved = true;
+      }
+
+      const px = e && e.clientX ? e.clientX : box.left + box.width / 2;
+      const py = e && e.clientY ? e.clientY : box.top + box.height / 2;
+      const maxX = Math.max(0, box.width - bw);
+      const maxY = Math.max(0, box.height - bh);
+
+      let best = { x: 0, y: 0 };
+      let bestDist = -1;
+      for (let i = 0; i < 18; i++) {
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+        const cx = box.left + x + bw / 2;
+        const cy = box.top + y + bh / 2;
+        const dist = Math.hypot(px - cx, py - cy);
+        if (dist > bestDist) { bestDist = dist; best = { x, y }; }
+      }
+      noBtn.style.left = best.x + "px";
+      noBtn.style.top = best.y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", evade);
+    noBtn.addEventListener("click", (e) => { e.preventDefault(); evade(e); });
+    noBtn.addEventListener("pointerdown", (e) => { e.preventDefault(); evade(e); });
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); evade(e); }, { passive: false });
+    noBtn.addEventListener("focus", evade);
+
+    block.addEventListener("mousemove", (e) => {
+      const r = noBtn.getBoundingClientRect();
+      const dist = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+      if (dist < 85) evade(e);
+    });
+
+    yesBtn.addEventListener("click", () => {
+      answer.hidden = false;
+      answer.textContent = "¡Sabía que sí! ❤️";
+      const rect = yesBtn.getBoundingClientRect();
+      lanzarDestellos(rect.left + rect.width / 2, rect.top, 18);
+    });
+  });
 }
 
 const storyModal = document.getElementById("storyModal");
