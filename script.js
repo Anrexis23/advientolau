@@ -130,6 +130,12 @@ function getHighlightDay() {
   return typeof HIGHLIGHT_DAY === "number" ? HIGHLIGHT_DAY : null;
 }
 
+function isPastDay(day) {
+  const now = new Date();
+  if (now.getMonth() !== 11) return true; // fuera de diciembre, mostrar checks de abiertos
+  return day < now.getDate(); // el día actual todavía no lleva check
+}
+
 const storageKey = "advent-opened";
 function loadOpened() {
   try { return new Set(JSON.parse(localStorage.getItem(storageKey) || "[]")); }
@@ -152,7 +158,8 @@ DAYS.forEach(d => {
   if (locked) sq.classList.add("locked");
   if (d.day === getHighlightDay()) sq.classList.add("current");
   if (opened.has(d.day)) sq.classList.add("opened");
-  sq.innerHTML = `<span>${d.day}</span><span class="opened-badge" aria-label="Ya abierto">✓</span>`;
+  const badge = isPastDay(d.day) ? `<span class="opened-badge" aria-label="Ya abierto">✓</span>` : "";
+  sq.innerHTML = `<span>${d.day}</span>${badge}`;
   sq.addEventListener("click", () => animateOpen(d.day, sq));
   sq.addEventListener("mouseenter", playTick);
   sq.addEventListener("touchstart", playTick, { passive: true });
@@ -230,14 +237,16 @@ function renderBlock(b, day) {
   if (b.collectible) {
     return `<div class="modal-block">
       <div class="collectible" data-collectible role="button" tabindex="0" aria-label="${b.label}">
-        <div class="collectible-inner">
-          <div class="collectible-face collectible-front">
-            <div class="collectible-icon">🐄</div>
-            <p class="collectible-label">${b.label}</p>
-            <span class="collectible-hint">Toca para abrir ✨</span>
-          </div>
-          <div class="collectible-face collectible-back">
-            <img src="${b.image}" alt="Vaquita" />
+        <div class="collectible-tilt">
+          <div class="collectible-inner">
+            <div class="collectible-face collectible-front">
+              <div class="collectible-icon">🐄</div>
+              <p class="collectible-label">${b.label}</p>
+              <span class="collectible-hint">Toca para abrir ✨</span>
+            </div>
+            <div class="collectible-face collectible-back">
+              <img src="${b.image}" alt="Vaquita" />
+            </div>
           </div>
         </div>
       </div>
@@ -328,8 +337,21 @@ function initCollectibles() {
       if (card.classList.contains("flipped")) return;
       card.classList.add("flipped");
       const r = card.getBoundingClientRect();
-      lanzarDestellos(r.left + r.width / 2, r.top + r.height / 2, 20);
+      lanzarCorazones(r.left + r.width / 2, r.top + r.height / 2, 8);
     };
+
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty("--ry", (px * 22) + "deg");
+      card.style.setProperty("--rx", (-py * 22) + "deg");
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.setProperty("--ry", "0deg");
+      card.style.setProperty("--rx", "0deg");
+    });
+
     card.addEventListener("click", flip);
     card.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
@@ -338,6 +360,24 @@ function initCollectibles() {
       }
     });
   });
+}
+
+function lanzarCorazones(cx, cy, count) {
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement("span");
+    s.className = "spark heart-spark";
+    s.textContent = Math.random() > 0.5 ? "♥" : "♡";
+    s.style.left = cx + "px";
+    s.style.top = cy + "px";
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 50 + Math.random() * 70;
+    s.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+    s.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+    s.style.color = Math.random() > 0.5 ? "#c94f4f" : "#bea35c";
+    s.style.fontSize = (0.9 + Math.random() * 0.7) + "rem";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 950);
+  }
 }
 
 function initQuestionBlocks() {
