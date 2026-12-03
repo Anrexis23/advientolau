@@ -82,7 +82,7 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
             image: "ftdia3.jpeg",
             title: "Tus ojos",
             label: "Abrir poema",
-            text: "Aquí irá el poema. (Pendiente de escribir)",
+            text: "En tus ojos duerme el universo,\nel brillo de estrellas lejanas,\nla profundidad de los mares\ny el misterio de mil mañanas.\n\nTu mirada, poema sin palabras,\nque atraviesa el alma en silencio;\ndos luceros en la penumbra,\ndos mundos donde me pierdo.\n\nEn cada parpadeo descubro\nun horizonte desconocido;\ny entre tanta inmensidad,\nencuentro mi propio destino.\n\nQue nunca se apague su luz,\nni se extinga su resplandor;\npues en tus ojos encuentro\nmi refugio y mi razón.",
           },
         },
       ],
