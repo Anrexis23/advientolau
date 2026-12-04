@@ -111,7 +111,7 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
         },
         {
           bookLink: true,
-          url: "https://archiveofourown.org/works/96538986?view_adult=true",
+          url: "https://archiveofourown.org/works/89389511",
           label: "Abrir historia",
         },
         {
