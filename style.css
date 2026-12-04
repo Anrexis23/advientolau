@@ -833,20 +833,63 @@ main {
 	transform: translateY(-3px) scale(1.02);
 	box-shadow: 0 0 34px rgba(138,92,246,0.85);
 }
-.cipher-lock {
-	font-size: 2rem;
-	line-height: 1;
-	animation: giftBounce 2s ease-in-out infinite;
-	filter: drop-shadow(0 0 8px rgba(138,92,246,0.9));
+.eye-btn {
+	padding: 1.4rem 1rem 1rem;
 }
-.cipher-label {
-	font-family: "Ultra", serif;
-	font-size: 1.2rem;
-	letter-spacing: 0.06em;
+.eye {
+	position: relative;
+	width: 120px;
+	height: 74px;
+	border-radius: 50% / 50%;
+	border: 3px solid #8a5cf6;
+	background: radial-gradient(circle at 50% 45%, #fff, #ddd4ee 70%, #bfaede);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	box-shadow: inset 0 0 18px rgba(90,50,150,0.4), 0 0 22px rgba(138,92,246,0.65);
+	animation: eyeGlow 3s ease-in-out infinite alternate;
+}
+.eye-iris {
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #c9a6ff, #7b3ff2 45%, #3a1a70 80%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 0 12px rgba(138,92,246,0.9);
+	transition: transform 0.08s linear;
+	will-change: transform;
+}
+.eye-pupil {
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #0b0614;
+	box-shadow: 0 0 6px #000;
+}
+.eye::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: #1a1025;
+	border-radius: 50% / 50%;
+	transform: translateY(-100%);
+	animation: blink 4.5s infinite;
+}
+@keyframes blink {
+	0%, 90%, 100% { transform: translateY(-100%); }
+	93% { transform: translateY(0); }
+}
+@keyframes eyeGlow {
+	from { box-shadow: inset 0 0 14px rgba(90,50,150,0.35), 0 0 14px rgba(138,92,246,0.5); }
+	to { box-shadow: inset 0 0 22px rgba(90,50,150,0.55), 0 0 32px rgba(138,92,246,0.9); }
 }
 .cipher-hint {
 	font-size: 0.85rem;
 	opacity: 0.75;
+	letter-spacing: 0.08em;
 }
 .cipher-panel {
 	margin-top: 1rem;

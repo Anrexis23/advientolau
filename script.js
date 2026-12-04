@@ -106,13 +106,12 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       title: "Día 4",
       blocks: [
         {
-          image: "",
+          image: "ftdia4.jpeg",
           caption: "Revive cada momento",
         },
         {
           cipher: true,
-          label: "Reto secreto",
-          hint: "Toca para descubrir",
+          hint: "Te veo...",
           text: "Aquí irá el reto de cifrado. Prepárate... 🔐",
         },
       ],
@@ -258,9 +257,10 @@ const modalContent = document.getElementById("modal-content");
 function renderBlock(b, day) {
   if (b.cipher) {
     return `<div class="modal-block">
-      <button class="cipher-btn" type="button">
-        <span class="cipher-lock">🔒</span>
-        <span class="cipher-label">${b.label}</span>
+      <button class="cipher-btn eye-btn" type="button" aria-label="Reto secreto">
+        <span class="eye">
+          <span class="eye-iris"><span class="eye-pupil"></span></span>
+        </span>
         <span class="cipher-hint">${b.hint}</span>
       </button>
       <div class="cipher-panel" hidden>
@@ -449,6 +449,24 @@ function initCiphers() {
     });
   });
 }
+
+// El ojo sigue al cursor
+document.addEventListener("mousemove", (e) => {
+  document.querySelectorAll(".eye-btn").forEach(btn => {
+    const eye = btn.querySelector(".eye");
+    const iris = btn.querySelector(".eye-iris");
+    if (!eye || !iris) return;
+    const r = eye.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const dx = e.clientX - cx;
+    const dy = e.clientY - cy;
+    const maxX = Math.max(0, (eye.clientWidth - iris.offsetWidth) / 2 - 3);
+    const maxY = Math.max(0, (eye.clientHeight - iris.offsetHeight) / 2 - 3);
+    const ratio = Math.min(maxX / Math.abs(dx || 1), maxY / Math.abs(dy || 1), 1);
+    iris.style.transform = `translate(${dx * ratio}px, ${dy * ratio}px)`;
+  });
+});
 
 function initRiddles() {
   document.querySelectorAll("[data-riddle]").forEach(block => {
