@@ -115,6 +115,11 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           label: "Abrir historia",
         },
         {
+          image: "fotodia4pagina.png",
+          caption: "CityRT es un juego de construcción de ciudades online: empiezas con un terreno y vas creando calles, edificios y zonas para hacer crecer tu ciudad a tu ritmo. Es relajante, libre y perfecto para construir sin prisa. 🏙️",
+          link: { url: "https://cityrt.com/play/?map=riverside", label: "Ir a construir" },
+        },
+        {
           cipher: true,
           text: "Aquí irá el reto de cifrado. Prepárate... 🔐",
         },
