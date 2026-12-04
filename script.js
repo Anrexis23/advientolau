@@ -121,7 +121,7 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
         },
         {
           cipher: true,
-          text: "Aquí irá el reto de cifrado. Prepárate... 🔐",
+          text: "Wabi quiere darte una sorpresa...",
         },
       ],
     };

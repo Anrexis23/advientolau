@@ -893,11 +893,17 @@ main {
 	border: 2px dashed #8a5cf6;
 	border-radius: 12px;
 	color: #e8d9ff;
-	animation: pop 0.35s ease;
+	animation: pop 0.35s ease, cipherGlow 2s ease-in-out infinite alternate;
 }
 .cipher-panel p {
 	margin: 0;
 	line-height: 1.6;
+	text-align: center;
+	font-size: 1.05rem;
+}
+@keyframes cipherGlow {
+	from { box-shadow: 0 0 8px rgba(138,92,246,0.4); }
+	to { box-shadow: 0 0 28px rgba(138,92,246,0.95); }
 }
 
 /* Acertijo */
