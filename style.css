@@ -800,6 +800,156 @@ main {
 	margin: 0.4rem 0 0.9rem;
 }
 
+/* Botón misterioso para el reto de cifrado */
+.cipher-btn {
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 1.2rem 1rem;
+	background: linear-gradient(135deg, #1a1025, #2b1b3d 50%, #1a1025);
+	color: #e8d9ff;
+	border: 2px solid #8a5cf6;
+	border-radius: 16px;
+	cursor: pointer;
+	box-shadow: 0 0 22px rgba(138,92,246,0.45);
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.cipher-btn::before {
+	content: "";
+	position: absolute;
+	top: -50%;
+	left: -60%;
+	width: 40%;
+	height: 200%;
+	background: linear-gradient(90deg, transparent, rgba(200,170,255,0.35), transparent);
+	transform: skewX(-25deg);
+	animation: giftShine 3.2s ease-in-out infinite;
+}
+.cipher-btn:hover {
+	transform: translateY(-3px) scale(1.02);
+	box-shadow: 0 0 34px rgba(138,92,246,0.85);
+}
+.cipher-lock {
+	font-size: 2rem;
+	line-height: 1;
+	animation: giftBounce 2s ease-in-out infinite;
+	filter: drop-shadow(0 0 8px rgba(138,92,246,0.9));
+}
+.cipher-label {
+	font-family: "Ultra", serif;
+	font-size: 1.2rem;
+	letter-spacing: 0.06em;
+}
+.cipher-hint {
+	font-size: 0.85rem;
+	opacity: 0.75;
+}
+.cipher-panel {
+	margin-top: 1rem;
+	padding: 1rem;
+	background: rgba(26,16,37,0.92);
+	border: 2px dashed #8a5cf6;
+	border-radius: 12px;
+	color: #e8d9ff;
+	animation: pop 0.35s ease;
+}
+.cipher-panel p {
+	margin: 0;
+	line-height: 1.6;
+}
+
+/* Acertijo */
+.riddle-block {
+	background: linear-gradient(135deg, #fff8e1, #f2e7d1);
+	border: 2px solid var(--gold);
+	border-radius: 16px;
+	padding: 1.2rem;
+	box-shadow: 0 0 16px rgba(190,163,92,0.35);
+}
+.riddle-title {
+	font-family: "Ultra", serif;
+	font-size: 1.1rem;
+	color: var(--red-dark-shade);
+	margin: 0 0 0.6rem;
+}
+.riddle-question {
+	font-size: 1rem;
+	line-height: 1.6;
+	color: var(--black);
+	margin: 0 0 1rem;
+}
+.riddle-form {
+	display: flex;
+	gap: 0.6rem;
+	flex-wrap: wrap;
+}
+.riddle-input {
+	flex: 1;
+	min-width: 150px;
+	padding: 0.55rem 0.7rem;
+	border: 2px solid var(--gold);
+	border-radius: 8px;
+	font-family: "Castoro", serif;
+	font-size: 1rem;
+	outline: none;
+	background: #fff;
+}
+.riddle-input:focus {
+	border-color: var(--gold-dark);
+	box-shadow: 0 0 0 3px rgba(190,163,92,0.25);
+}
+.riddle-btn {
+	padding: 0.55rem 1.1rem;
+	background: var(--red);
+	color: var(--beige);
+	border: none;
+	border-radius: 8px;
+	font-family: "Castoro", serif;
+	font-size: 1rem;
+	cursor: pointer;
+	transition: transform 0.2s ease, background 0.2s ease;
+}
+.riddle-btn:hover {
+	transform: translateY(-2px);
+	background: var(--red-dark-shade);
+}
+.riddle-feedback {
+	margin: 0.8rem 0 0;
+	color: var(--red);
+	font-size: 0.95rem;
+}
+.riddle-prize {
+	margin-top: 1rem;
+	animation: pop 0.4s ease;
+}
+.riddle-prize-card {
+	background: linear-gradient(135deg, #fff3c4, #f2e7d1 45%, #ffe9a8);
+	border: 3px dashed var(--gold);
+	border-radius: 14px;
+	padding: 1.2rem;
+	text-align: center;
+	box-shadow: 0 0 20px rgba(190,163,92,0.6);
+}
+.riddle-prize-icon {
+	font-size: 2.6rem;
+	margin-bottom: 0.4rem;
+}
+.riddle-prize-title {
+	font-family: "Ultra", serif;
+	font-size: 1.15rem;
+	color: var(--red-dark-shade);
+	margin-bottom: 0.4rem;
+}
+.riddle-prize-text {
+	font-size: 0.95rem;
+	color: var(--black);
+	opacity: 0.85;
+}
+
 /* Pregunta interactiva */
 .question-block {
 	position: relative;

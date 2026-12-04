@@ -100,6 +100,24 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 4) {
+    return {
+      day,
+      title: "Día 4",
+      blocks: [
+        {
+          image: "",
+          caption: "Revive cada momento",
+        },
+        {
+          cipher: true,
+          label: "Reto secreto",
+          hint: "Toca para descubrir",
+          text: "Aquí irá el reto de cifrado. Prepárate... 🔐",
+        },
+      ],
+    };
+  }
   return {
     day,
     title: `Día ${day}`,
@@ -149,12 +167,16 @@ const opened = loadOpened();
 const limit = unlockedUpTo();
 const STORY_STORE = [];
 
+function isLocked(day) {
+  return day > limit;
+}
+
 const calendar = document.getElementById("calendar");
 DAYS.forEach(d => {
   const sq = document.createElement("div");
   sq.className = "square";
   sq.dataset.day = d.day;
-  const locked = d.day > limit;
+  const locked = isLocked(d.day);
   if (locked) sq.classList.add("locked");
   if (d.day === getHighlightDay()) sq.classList.add("current");
   if (opened.has(d.day)) sq.classList.add("opened");
@@ -234,6 +256,38 @@ const modalTitle = document.getElementById("modal-title");
 const modalContent = document.getElementById("modal-content");
 
 function renderBlock(b, day) {
+  if (b.cipher) {
+    return `<div class="modal-block">
+      <button class="cipher-btn" type="button">
+        <span class="cipher-lock">🔒</span>
+        <span class="cipher-label">${b.label}</span>
+        <span class="cipher-hint">${b.hint}</span>
+      </button>
+      <div class="cipher-panel" hidden>
+        <p>${b.text}</p>
+      </div>
+    </div>`;
+  }
+  if (b.riddle) {
+    return `<div class="modal-block">
+      <div class="riddle-block" data-riddle data-answer="${b.answer}">
+        <h3 class="riddle-title">🧩 ${b.title}</h3>
+        <p class="riddle-question">${b.question}</p>
+        <div class="riddle-form">
+          <input type="text" class="riddle-input" placeholder="${b.placeholder}" autocomplete="off" />
+          <button type="button" class="riddle-btn">Comprobar</button>
+        </div>
+        <p class="riddle-feedback" hidden></p>
+        <div class="riddle-prize" hidden>
+          <div class="riddle-prize-card">
+            <div class="riddle-prize-icon">💄</div>
+            <div class="riddle-prize-title">${b.prizeTitle}</div>
+            <div class="riddle-prize-text">${b.prizeText}</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
   if (b.collectible) {
     return `<div class="modal-block">
       <div class="collectible" data-collectible role="button" tabindex="0" aria-label="${b.label}">
@@ -307,7 +361,7 @@ function renderBlock(b, day) {
 function openDay(day) {
   STORY_STORE.length = 0;
   const data = DAYS[day - 1];
-  const locked = day > limit;
+  const locked = isLocked(day);
   modalDay.textContent = day;
   modalTitle.textContent = data.title;
 
@@ -317,6 +371,8 @@ function openDay(day) {
     modalContent.innerHTML = data.blocks.map(b => renderBlock(b, day)).join("");
     initQuestionBlocks();
     initCollectibles();
+    initRiddles();
+    initCiphers();
     markOpened(day);
   }
 
@@ -378,6 +434,58 @@ function lanzarCorazones(cx, cy, count) {
     document.body.appendChild(s);
     setTimeout(() => s.remove(), 950);
   }
+}
+
+function initCiphers() {
+  document.querySelectorAll(".cipher-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const panel = btn.parentElement.querySelector(".cipher-panel");
+      if (!panel) return;
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) {
+        const r = btn.getBoundingClientRect();
+        lanzarDestellos(r.left + r.width / 2, r.top + r.height / 2, 14);
+      }
+    });
+  });
+}
+
+function initRiddles() {
+  document.querySelectorAll("[data-riddle]").forEach(block => {
+    const input = block.querySelector(".riddle-input");
+    const btn = block.querySelector(".riddle-btn");
+    const feedback = block.querySelector(".riddle-feedback");
+    const prize = block.querySelector(".riddle-prize");
+    const form = block.querySelector(".riddle-form");
+    const answer = block.dataset.answer || "";
+    if (!input || !btn || !feedback || !prize) return;
+
+    const normalize = s => s
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]/g, "")
+      .trim();
+
+    function check() {
+      if (normalize(input.value) === normalize(answer)) {
+        feedback.hidden = true;
+        if (form) form.style.display = "none";
+        prize.hidden = false;
+        const r = prize.getBoundingClientRect();
+        lanzarDestellos(r.left + r.width / 2, r.top + 40, 18);
+      } else {
+        feedback.hidden = false;
+        feedback.textContent = "Mmm, no es esa. ¡Inténtalo otra vez!";
+        input.focus();
+      }
+    }
+
+    btn.addEventListener("click", check);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") check();
+    });
+  });
 }
 
 function initQuestionBlocks() {
