@@ -1171,6 +1171,17 @@ main {
 .book-btn:active {
 	transform: scale(0.98);
 }
+.book-link {
+	width: 58px;
+	height: 58px;
+	padding: 0;
+	border-radius: 50%;
+	justify-content: center;
+	text-decoration: none;
+}
+.book-link .book-icon {
+	font-size: 1.7rem;
+}
 .book-icon {
 	font-size: 1.4rem;
 	display: inline-block;
