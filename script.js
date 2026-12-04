@@ -645,8 +645,7 @@ function normalizeCipher(s) {
 
 function checkCipher() {
   const value = normalizeCipher(cipherInput.value);
-  // Se acepta "I LOVE LAU" y también "I LOVE YOU LAU"
-  const correct = value === "ilovelau" || value === "iloveyoulau";
+  const correct = value === "iloveyoulau";
   if (correct) {
     cipherForm.style.display = "none";
     cipherFeedback.hidden = true;
