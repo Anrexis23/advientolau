@@ -111,7 +111,6 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
         },
         {
           cipher: true,
-          hint: "Te veo...",
           text: "Aquí irá el reto de cifrado. Prepárate... 🔐",
         },
       ],
@@ -261,7 +260,6 @@ function renderBlock(b, day) {
         <span class="eye">
           <span class="eye-iris"><span class="eye-pupil"></span></span>
         </span>
-        <span class="cipher-hint">${b.hint}</span>
       </button>
       <div class="cipher-panel" hidden>
         <p>${b.text}</p>

@@ -886,11 +886,6 @@ main {
 	from { box-shadow: inset 0 0 14px rgba(90,50,150,0.35), 0 0 14px rgba(138,92,246,0.5); }
 	to { box-shadow: inset 0 0 22px rgba(90,50,150,0.55), 0 0 32px rgba(138,92,246,0.9); }
 }
-.cipher-hint {
-	font-size: 0.85rem;
-	opacity: 0.75;
-	letter-spacing: 0.08em;
-}
 .cipher-panel {
 	margin-top: 1rem;
 	padding: 1rem;
