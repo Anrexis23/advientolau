@@ -886,20 +886,81 @@ main {
 	from { box-shadow: inset 0 0 14px rgba(90,50,150,0.35), 0 0 14px rgba(138,92,246,0.5); }
 	to { box-shadow: inset 0 0 22px rgba(90,50,150,0.55), 0 0 32px rgba(138,92,246,0.9); }
 }
-.cipher-panel {
-	margin-top: 1rem;
-	padding: 1rem;
-	background: rgba(26,16,37,0.92);
-	border: 2px dashed #8a5cf6;
-	border-radius: 12px;
-	color: #e8d9ff;
-	animation: pop 0.35s ease, cipherGlow 2s ease-in-out infinite alternate;
-}
-.cipher-panel p {
-	margin: 0;
-	line-height: 1.6;
+.cipher-code {
+	font-family: "Courier New", monospace;
+	font-size: clamp(1.4rem, 6vw, 2rem);
+	letter-spacing: 0.18em;
 	text-align: center;
-	font-size: 1.05rem;
+	color: #8a5cf6;
+	text-shadow: 0 0 12px rgba(138,92,246,0.7);
+	margin: 0.4rem 0 1rem;
+	word-break: break-word;
+}
+.cipher-instruction {
+	text-align: center;
+	font-size: 1rem;
+	margin: 0 0 1rem;
+	color: var(--black);
+}
+.cipher-form {
+	display: flex;
+	gap: 0.6rem;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+.cipher-form input {
+	flex: 1;
+	min-width: 150px;
+	padding: 0.6rem 0.8rem;
+	border: 2px solid #8a5cf6;
+	border-radius: 8px;
+	font-family: "Castoro", serif;
+	font-size: 1rem;
+	outline: none;
+	background: #fff;
+}
+.cipher-form input:focus {
+	box-shadow: 0 0 0 3px rgba(138,92,246,0.25);
+}
+.cipher-form button {
+	padding: 0.6rem 1.1rem;
+	background: #8a5cf6;
+	color: #fff;
+	border: none;
+	border-radius: 8px;
+	font-family: "Castoro", serif;
+	font-size: 1rem;
+	cursor: pointer;
+	transition: transform 0.2s ease, background 0.2s ease;
+}
+.cipher-form button:hover {
+	transform: translateY(-2px);
+	background: #6f3fe0;
+}
+.cipher-feedback {
+	text-align: center;
+	color: var(--red);
+	margin: 0.8rem 0 0;
+	font-size: 0.95rem;
+}
+.cipher-success {
+	text-align: center;
+	padding: 1rem;
+	border: 2px dashed #8a5cf6;
+	border-radius: 14px;
+	background: rgba(26,16,37,0.92);
+	color: #e8d9ff;
+	animation: pop 0.4s ease, cipherGlow 2s ease-in-out infinite alternate;
+}
+.cipher-success-icon {
+	font-size: 2.6rem;
+	margin-bottom: 0.4rem;
+}
+.cipher-success p {
+	margin: 0;
+	font-family: "Ultra", serif;
+	font-size: 1.1rem;
+	color: #e8d9ff;
 }
 @keyframes cipherGlow {
 	from { box-shadow: 0 0 8px rgba(138,92,246,0.4); }

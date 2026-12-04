@@ -41,6 +41,25 @@
     </div>
   </div>
 
+  <div class="modal" id="cipherModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-cipher></div>
+    <div class="modal-card cipher-card" role="dialog" aria-modal="true" aria-labelledby="cipher-title">
+      <button class="modal-close" data-close-cipher aria-label="Cerrar">×</button>
+      <h2 id="cipher-title">🔐 Reto de cifrado</h2>
+      <p class="cipher-code">I ORYH BRX ODX</p>
+      <p class="cipher-instruction">Descífralo y escribe la respuesta:</p>
+      <div class="cipher-form" id="cipherForm">
+        <input type="text" id="cipherInput" placeholder="Tu respuesta..." autocomplete="off" />
+        <button type="button" id="cipherCheck">Comprobar</button>
+      </div>
+      <p class="cipher-feedback" id="cipherFeedback" hidden></p>
+      <div class="cipher-success" id="cipherSuccess" hidden>
+        <div class="cipher-success-icon">🎁</div>
+        <p>Wabi quiere darte una sorpresa...</p>
+      </div>
+    </div>
+  </div>
+
   <img class="corner-photo" src="foto.png" alt="Foto" />
 
   <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>

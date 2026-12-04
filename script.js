@@ -271,9 +271,6 @@ function renderBlock(b, day) {
           <span class="eye-iris"><span class="eye-pupil"></span></span>
         </span>
       </button>
-      <div class="cipher-panel" hidden>
-        <p>${b.text}</p>
-      </div>
     </div>`;
   }
   if (b.riddle) {
@@ -450,13 +447,9 @@ function lanzarCorazones(cx, cy, count) {
 function initCiphers() {
   document.querySelectorAll(".cipher-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      const panel = btn.parentElement.querySelector(".cipher-panel");
-      if (!panel) return;
-      panel.hidden = !panel.hidden;
-      if (!panel.hidden) {
-        const r = btn.getBoundingClientRect();
-        lanzarDestellos(r.left + r.width / 2, r.top + r.height / 2, 14);
-      }
+      openCipher();
+      const r = btn.getBoundingClientRect();
+      lanzarDestellos(r.left + r.width / 2, r.top + r.height / 2, 14);
     });
   });
 }
@@ -616,6 +609,67 @@ storyModal.addEventListener("click", (e) => {
   }
 });
 
+// Reto de cifrado
+const cipherModal = document.getElementById("cipherModal");
+const cipherForm = document.getElementById("cipherForm");
+const cipherInput = document.getElementById("cipherInput");
+const cipherFeedback = document.getElementById("cipherFeedback");
+const cipherSuccess = document.getElementById("cipherSuccess");
+const cipherCheck = document.getElementById("cipherCheck");
+
+function openCipher() {
+  cipherInput.value = "";
+  cipherFeedback.hidden = true;
+  cipherFeedback.textContent = "";
+  cipherSuccess.hidden = true;
+  cipherForm.style.display = "flex";
+  cipherModal.classList.add("open");
+  cipherModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => cipherInput.focus(), 120);
+}
+
+function closeCipher() {
+  cipherModal.classList.remove("open");
+  cipherModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = modal.classList.contains("open") ? "hidden" : "";
+}
+
+function normalizeCipher(s) {
+  return s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function checkCipher() {
+  const value = normalizeCipher(cipherInput.value);
+  // Se acepta "I LOVE LAU" y también "I LOVE YOU LAU"
+  const correct = value === "ilovelau" || value === "iloveyoulau";
+  if (correct) {
+    cipherForm.style.display = "none";
+    cipherFeedback.hidden = true;
+    cipherSuccess.hidden = false;
+    const r = cipherSuccess.getBoundingClientRect();
+    lanzarDestellos(r.left + r.width / 2, r.top + 30, 20);
+  } else {
+    cipherFeedback.hidden = false;
+    cipherFeedback.textContent = "Mmm, no es correcto. ¡Inténtalo otra vez!";
+    cipherInput.focus();
+  }
+}
+
+cipherCheck.addEventListener("click", checkCipher);
+cipherInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") checkCipher();
+});
+cipherModal.addEventListener("click", (e) => {
+  if (e.target.matches("[data-close-cipher]") || e.target.classList.contains("modal-backdrop")) {
+    closeCipher();
+  }
+});
+
 modal.addEventListener("click", (e) => {
   if (e.target.matches("[data-close]") || e.target.classList.contains("modal-backdrop")) {
     closeModal();
@@ -623,7 +677,8 @@ modal.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    if (storyModal.classList.contains("open")) closeStory();
+    if (cipherModal.classList.contains("open")) closeCipher();
+    else if (storyModal.classList.contains("open")) closeStory();
     else closeModal();
   }
 });
