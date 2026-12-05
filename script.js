@@ -126,6 +126,33 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 5) {
+    return {
+      day,
+      title: "Día 5",
+      blocks: [
+        {
+          image: "ftdia5.jpeg",
+          caption: "buenos días :3",
+        },
+        {
+          image: "ftpaginadia5.png",
+          caption: "Glyphr Studio es un editor de tipografías gratuito y de código abierto que funciona directamente en el navegador, pensado principalmente para aficionados y personas que comienzan en el diseño tipográfico. No requiere instalación ni registro y permite crear una fuente desde cero o modificar archivos existentes.",
+          link: { url: "https://glyphrstudio.com/", label: "Ir a Glyphr Studio" },
+        },
+        {
+          mission: true,
+          text: "Crea tu propia fuente con Glyphr Studio y envía a Wabi el archivo <strong>.ttf</strong> o <strong>.otf</strong> para recibir más recompensas 🎁",
+          button: "Aceptar misión",
+        },
+        {
+          challenge: true,
+          image: "paperized.png",
+          label: "Reto",
+        },
+      ],
+    };
+  }
   return {
     day,
     title: `Día ${day}`,
@@ -169,6 +196,16 @@ function loadOpened() {
 }
 function saveOpened(set) {
   localStorage.setItem(storageKey, JSON.stringify([...set]));
+}
+
+const missionsKey = "advent-missions";
+function loadMissions() {
+  try { return new Set(JSON.parse(localStorage.getItem(missionsKey) || "[]")); }
+  catch { return new Set(); }
+}
+function saveMissions(set) {
+  try { localStorage.setItem(missionsKey, JSON.stringify([...set])); }
+  catch { /* sin almacenamiento disponible */ }
 }
 
 const opened = loadOpened();
@@ -264,6 +301,24 @@ const modalTitle = document.getElementById("modal-title");
 const modalContent = document.getElementById("modal-content");
 
 function renderBlock(b, day) {
+  if (b.mission) {
+    return `<div class="modal-block">
+      <div class="mission-card" data-mission data-mission-day="${day}">
+        <span class="mission-badge">MISIÓN ESPECIAL</span>
+        <div class="mission-icon">🏆</div>
+        <p class="mission-text">${b.text}</p>
+        <button class="mission-btn" type="button">${b.button}</button>
+      </div>
+    </div>`;
+  }
+  if (b.challenge) {
+    return `<div class="modal-block">
+      <button class="challenge-btn" type="button" onclick="openChallenge('${b.image}')">
+        <span class="challenge-icon">🧩</span>
+        <span class="challenge-label">${b.label}</span>
+      </button>
+    </div>`;
+  }
   if (b.cipher) {
     return `<div class="modal-block">
       <button class="cipher-btn eye-btn" type="button" aria-label="Reto secreto">
@@ -363,7 +418,8 @@ function renderBlock(b, day) {
   const linkHtml = b.link
     ? `<a class="link" href="${b.link.url}" target="_blank" rel="noopener">${b.link.label}</a>`
     : "";
-  return `<div class="modal-block">${imgHtml}<p class="caption">${b.caption}</p>${linkHtml}</div>`;
+  const captionHtml = b.caption ? `<p class="caption">${b.caption}</p>` : "";
+  return `<div class="modal-block">${imgHtml}${captionHtml}${linkHtml}</div>`;
 }
 
 function openDay(day) {
@@ -381,6 +437,7 @@ function openDay(day) {
     initCollectibles();
     initRiddles();
     initCiphers();
+    initMissions();
     markOpened(day);
   }
 
@@ -450,6 +507,37 @@ function initCiphers() {
       openCipher();
       const r = btn.getBoundingClientRect();
       lanzarDestellos(r.left + r.width / 2, r.top + r.height / 2, 14);
+    });
+  });
+}
+
+function initMissions() {
+  const acceptedMissions = loadMissions();
+  document.querySelectorAll("[data-mission]").forEach(card => {
+    const day = Number(card.dataset.missionDay);
+    const btn = card.querySelector(".mission-btn");
+    if (!btn) return;
+
+    const markAccepted = (celebrate) => {
+      btn.classList.add("accepted");
+      btn.textContent = "¡Misión aceptada! 🎉";
+      card.classList.add("mission-complete");
+      if (!celebrate) return;
+      const r = btn.getBoundingClientRect();
+      lanzarDestellos(r.left + r.width / 2, r.top + r.height / 2, 22);
+      lanzarCorazones(r.left + r.width / 2, r.top + r.height / 2, 10);
+    };
+
+    if (acceptedMissions.has(day)) {
+      markAccepted(false);
+      return;
+    }
+
+    btn.addEventListener("click", () => {
+      if (btn.classList.contains("accepted")) return;
+      acceptedMissions.add(day);
+      saveMissions(acceptedMissions);
+      markAccepted(true);
     });
   });
 }
@@ -669,6 +757,31 @@ cipherModal.addEventListener("click", (e) => {
   }
 });
 
+// Reto con imagen descargable
+const challengeModal = document.getElementById("challengeModal");
+const challengeImage = document.getElementById("challengeImage");
+const challengeDownload = document.getElementById("challengeDownload");
+
+function openChallenge(src) {
+  challengeImage.src = src;
+  challengeDownload.href = src;
+  challengeModal.classList.add("open");
+  challengeModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeChallenge() {
+  challengeModal.classList.remove("open");
+  challengeModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = modal.classList.contains("open") ? "hidden" : "";
+}
+
+challengeModal.addEventListener("click", (e) => {
+  if (e.target.matches("[data-close-challenge]") || e.target.classList.contains("modal-backdrop")) {
+    closeChallenge();
+  }
+});
+
 modal.addEventListener("click", (e) => {
   if (e.target.matches("[data-close]") || e.target.classList.contains("modal-backdrop")) {
     closeModal();
@@ -676,7 +789,8 @@ modal.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    if (cipherModal.classList.contains("open")) closeCipher();
+    if (challengeModal.classList.contains("open")) closeChallenge();
+    else if (cipherModal.classList.contains("open")) closeCipher();
     else if (storyModal.classList.contains("open")) closeStory();
     else closeModal();
   }
