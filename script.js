@@ -142,8 +142,13 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
         },
         {
           mission: true,
+          completed: true,
           text: "Crea tu propia fuente con Glyphr Studio y envía a Wabi el archivo <strong>.ttf</strong> o <strong>.otf</strong> para recibir más recompensas 🎁",
           button: "Aceptar misión",
+          reward: {
+            image: "misioncompleta.png",
+            text: "revisa tu bandeja de steam!",
+          },
         },
         {
           challenge: true,
@@ -300,14 +305,34 @@ const modalDay = document.getElementById("modal-day");
 const modalTitle = document.getElementById("modal-title");
 const modalContent = document.getElementById("modal-content");
 
+function escapeAttr(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 function renderBlock(b, day) {
   if (b.mission) {
+    const completed = b.completed === true;
+    const reward = b.reward || null;
+    const rewardAttrs = reward
+      ? ` data-reward-image="${escapeAttr(reward.image)}" data-reward-text="${escapeAttr(reward.text)}"`
+      : "";
+    const badgeText = completed ? "MISIÓN COMPLETADA" : "MISIÓN ESPECIAL";
+    const buttonClass = completed
+      ? (reward ? "mission-btn accepted reward-ready" : "mission-btn accepted")
+      : "mission-btn";
+    const buttonText = completed
+      ? (reward ? "Recoger recompensa" : "¡Misión aceptada! 🎉")
+      : (b.button || "Aceptar misión");
     return `<div class="modal-block">
-      <div class="mission-card" data-mission data-mission-day="${day}">
-        <span class="mission-badge">MISIÓN ESPECIAL</span>
-        <div class="mission-icon">🏆</div>
+      <div class="mission-card${completed ? " mission-complete" : ""}" data-mission data-mission-day="${day}" data-mission-completed="${completed ? "true" : "false"}"${rewardAttrs}>
+        <span class="mission-badge${completed ? " completed" : ""}">${badgeText}</span>
+        <div class="mission-icon">${completed ? "✅" : "🏆"}</div>
         <p class="mission-text">${b.text}</p>
-        <button class="mission-btn" type="button">${b.button}</button>
+        <button class="${buttonClass}" type="button">${buttonText}</button>
       </div>
     </div>`;
   }
@@ -516,28 +541,51 @@ function initMissions() {
   document.querySelectorAll("[data-mission]").forEach(card => {
     const day = Number(card.dataset.missionDay);
     const btn = card.querySelector(".mission-btn");
+    const badge = card.querySelector(".mission-badge");
     if (!btn) return;
 
-    const markAccepted = (celebrate) => {
+    const rewardImage = card.dataset.rewardImage || "";
+    const rewardText = card.dataset.rewardText || "";
+    const hasReward = Boolean(rewardImage);
+    const completedByData = card.dataset.missionCompleted === "true";
+
+    const markCompleted = (celebrate) => {
       btn.classList.add("accepted");
-      btn.textContent = "¡Misión aceptada! 🎉";
       card.classList.add("mission-complete");
+      if (badge) {
+        badge.textContent = "MISIÓN COMPLETADA";
+        badge.classList.add("completed");
+      }
+      if (hasReward) {
+        btn.classList.add("reward-ready");
+        btn.textContent = "Recoger recompensa";
+      } else {
+        btn.textContent = "¡Misión aceptada! 🎉";
+      }
       if (!celebrate) return;
       const r = btn.getBoundingClientRect();
       lanzarDestellos(r.left + r.width / 2, r.top + r.height / 2, 22);
       lanzarCorazones(r.left + r.width / 2, r.top + r.height / 2, 10);
     };
 
-    if (acceptedMissions.has(day)) {
-      markAccepted(false);
-      return;
+    const openReward = () => {
+      openRewardModal(rewardImage, rewardText);
+      const r = btn.getBoundingClientRect();
+      lanzarDestellos(r.left + r.width / 2, r.top + r.height / 2, 18);
+    };
+
+    if (completedByData || acceptedMissions.has(day)) {
+      markCompleted(false);
     }
 
     btn.addEventListener("click", () => {
-      if (btn.classList.contains("accepted")) return;
+      if (btn.classList.contains("accepted")) {
+        if (hasReward) openReward();
+        return;
+      }
       acceptedMissions.add(day);
       saveMissions(acceptedMissions);
-      markAccepted(true);
+      markCompleted(true);
     });
   });
 }
@@ -782,6 +830,31 @@ challengeModal.addEventListener("click", (e) => {
   }
 });
 
+// Recompensa de misión
+const rewardModal = document.getElementById("rewardModal");
+const rewardImage = document.getElementById("rewardImage");
+const rewardText = document.getElementById("rewardText");
+
+function openRewardModal(src, text) {
+  rewardImage.src = src;
+  rewardText.textContent = text;
+  rewardModal.classList.add("open");
+  rewardModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeReward() {
+  rewardModal.classList.remove("open");
+  rewardModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = modal.classList.contains("open") ? "hidden" : "";
+}
+
+rewardModal.addEventListener("click", (e) => {
+  if (e.target.matches("[data-close-reward]") || e.target.classList.contains("modal-backdrop")) {
+    closeReward();
+  }
+});
+
 modal.addEventListener("click", (e) => {
   if (e.target.matches("[data-close]") || e.target.classList.contains("modal-backdrop")) {
     closeModal();
@@ -789,7 +862,8 @@ modal.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    if (challengeModal.classList.contains("open")) closeChallenge();
+    if (rewardModal.classList.contains("open")) closeReward();
+    else if (challengeModal.classList.contains("open")) closeChallenge();
     else if (cipherModal.classList.contains("open")) closeCipher();
     else if (storyModal.classList.contains("open")) closeStory();
     else closeModal();
