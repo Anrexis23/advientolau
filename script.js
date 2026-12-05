@@ -158,7 +158,7 @@ function getHighlightDay() {
 
 function isPastDay(day) {
   const now = new Date();
-  if (now.getMonth() !== 11) return true; // fuera de diciembre, mostrar checks de abiertos
+  if (now.getMonth() !== 11) return false; // fuera de diciembre no se marcan días pasados
   return day < now.getDate(); // el día actual todavía no lleva check
 }
 
@@ -187,7 +187,7 @@ DAYS.forEach(d => {
   const locked = isLocked(d.day);
   if (locked) sq.classList.add("locked");
   if (d.day === getHighlightDay()) sq.classList.add("current");
-  if (opened.has(d.day)) sq.classList.add("opened");
+  if (opened.has(d.day) || isPastDay(d.day)) sq.classList.add("opened");
   const badge = isPastDay(d.day) ? `<span class="opened-badge" aria-label="Ya abierto">✓</span>` : "";
   sq.innerHTML = `<span>${d.day}</span>${badge}`;
   sq.addEventListener("click", () => animateOpen(d.day, sq));
