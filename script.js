@@ -177,6 +177,13 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           text: "Completa el <strong>día 1</strong> de <strong>A Dark Room</strong> para obtener más recompensas 🎁",
           button: "Aceptar misión",
         },
+        {
+          stamp: true,
+          image: "stamp.png",
+          downloadName: "estampilla-4lau.png",
+          label: "Abrir estampilla",
+          note: "Toca para verla y descargarla",
+        },
       ],
     };
   }
@@ -363,6 +370,18 @@ function renderBlock(b, day) {
       <button class="challenge-btn" type="button" onclick="openChallenge('${b.image}')">
         <span class="challenge-icon">🧩</span>
         <span class="challenge-label">${b.label}</span>
+      </button>
+    </div>`;
+  }
+  if (b.stamp) {
+    const note = b.note ? `<span class="stamp-note">${b.note}</span>` : "";
+    return `<div class="modal-block">
+      <button class="stamp-btn" type="button" data-stamp-image="${escapeAttr(b.image)}" data-stamp-download="${escapeAttr(b.downloadName)}" onclick="openStamp(this)">
+        <span class="stamp-icon">💌</span>
+        <span class="stamp-copy">
+          <span class="stamp-label">${b.label}</span>
+          ${note}
+        </span>
       </button>
     </div>`;
   }
@@ -877,6 +896,34 @@ rewardModal.addEventListener("click", (e) => {
   }
 });
 
+// Estampilla descargable
+const stampModal = document.getElementById("stampModal");
+const stampImage = document.getElementById("stampImage");
+const stampDownload = document.getElementById("stampDownload");
+
+function openStamp(btn) {
+  const src = (btn && btn.dataset.stampImage) || stampImage.getAttribute("src");
+  const name = (btn && btn.dataset.stampDownload) || stampDownload.getAttribute("download");
+  stampImage.src = src;
+  stampDownload.href = src;
+  stampDownload.setAttribute("download", name);
+  stampModal.classList.add("open");
+  stampModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeStamp() {
+  stampModal.classList.remove("open");
+  stampModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = modal.classList.contains("open") ? "hidden" : "";
+}
+
+stampModal.addEventListener("click", (e) => {
+  if (e.target.matches("[data-close-stamp]") || e.target.classList.contains("modal-backdrop")) {
+    closeStamp();
+  }
+});
+
 modal.addEventListener("click", (e) => {
   if (e.target.matches("[data-close]") || e.target.classList.contains("modal-backdrop")) {
     closeModal();
@@ -885,6 +932,7 @@ modal.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if (rewardModal.classList.contains("open")) closeReward();
+    else if (stampModal.classList.contains("open")) closeStamp();
     else if (challengeModal.classList.contains("open")) closeChallenge();
     else if (cipherModal.classList.contains("open")) closeCipher();
     else if (storyModal.classList.contains("open")) closeStory();
