@@ -164,6 +164,10 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       title: "Día 6",
       blocks: [
         {
+          image: "dia6primavera.jpeg",
+          caption: "Primavera infinita",
+        },
+        {
           image: "dia6.webp",
           caption: "A Dark Room es un clásico de culto de Doublespeak Games: un juego de supervivencia e incremental con estética minimalista y una atmósfera muy especial. Empiezas en una habitación oscura y fría, alimentando una hoguera, y poco a poco vas recolectando recursos, construyendo tu refugio y explorando un mundo hostil. Es gratis, se juega directamente en el navegador y engancha muchísimo. 🔥",
           link: { url: "https://adarkroom.doublespeakgames.com/", label: "Jugar A Dark Room" },
