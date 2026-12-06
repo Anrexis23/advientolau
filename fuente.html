@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lau font — Vista previa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Castoro&family=Ultra&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✒️</text></svg>" />
+  <style>
+    @font-face {
+      font-family: "Laufont";
+      src: url("Laufont-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --red: #b41d1d;
+      --red-dark: #9b181d;
+      --green: #024c46;
+      --gold: #bea35c;
+      --gold-light: #f0d58a;
+      --beige: #f2e7d1;
+      --black: #222;
+      --ink: #2a2018;
+      --muted: #7a6747;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(1rem, 4vw, 2.5rem);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(190, 163, 92, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(180, 29, 29, 0.12), transparent 46%),
+        var(--beige);
+      color: var(--ink);
+      font-family: "Castoro", Georgia, serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("fondo.jpg") center center / cover no-repeat;
+      opacity: 0.16;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .page { max-width: 1040px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .back {
+      color: var(--red-dark);
+      text-decoration: none;
+      font-size: 0.95rem;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+    .back:hover { border-color: var(--gold); }
+
+    .file-chip {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid rgba(190, 163, 92, 0.75);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+      color: #6b5730;
+    }
+
+    .hero {
+      text-align: center;
+      padding: clamp(1.5rem, 5vw, 3rem) 0 1.5rem;
+    }
+
+    .kicker {
+      margin: 0 0 0.35rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Ultra", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.6rem, 9vw, 5rem);
+      line-height: 1;
+      color: var(--red-dark);
+      text-shadow: 0 3px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .hero-sub {
+      margin: 0.8rem auto 0;
+      max-width: 590px;
+      font-size: 1.03rem;
+      line-height: 1.65;
+      color: #5a4a33;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .stat {
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(190, 163, 92, 0.55);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat strong { color: var(--green); }
+
+    .section { margin-top: 2.4rem; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid rgba(190, 163, 92, 0.6);
+    }
+
+    .section h2 {
+      margin: 0;
+      font-family: "Ultra", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      color: var(--red-dark);
+    }
+
+    .section-note { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .glyph-card {
+      position: relative;
+      padding: 1rem 0.8rem 0.75rem;
+      text-align: center;
+      background: linear-gradient(160deg, #fffaf0, #f7ecd6);
+      border: 3px solid var(--gold);
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(60, 40, 20, 0.1);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .glyph-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(60, 40, 20, 0.16);
+    }
+
+    .glyph-art { height: 104px; display: flex; align-items: center; justify-content: center; }
+    .glyph-art svg { width: 100%; height: 100%; fill: var(--ink); }
+
+    .glyph-label {
+      margin-top: 0.25rem;
+      font-size: 1.05rem;
+      color: var(--green);
+      letter-spacing: 0.04em;
+    }
+
+    .legend {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin: 0.9rem 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .legend i {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 2px solid var(--green);
+      background: #fffaf0;
+    }
+    .legend .empty-key { border-color: var(--gold); background: rgba(190, 163, 92, 0.15); }
+    .legend .missing-key { border-style: dashed; border-color: #c9b997; background: rgba(255, 253, 247, 0.35); }
+
+    .map-group { margin-bottom: 1.3rem; }
+    .map-group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+    .map-group h3 {
+      margin: 0;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+    .map-group-head span { color: var(--muted); font-size: 0.8rem; }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+      gap: 0.45rem;
+    }
+
+    .map-card {
+      position: relative;
+      padding: 0.35rem 0.15rem;
+      text-align: center;
+      background: rgba(255, 253, 247, 0.72);
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+    }
+    .map-art { height: 42px; display: flex; align-items: center; justify-content: center; }
+    .map-art svg { width: 100%; height: 100%; fill: var(--ink); }
+
+    .map-card.visible { border-color: var(--green); background: linear-gradient(160deg, #fffaf0, #f7ecd6); }
+    .map-card.visible::after {
+      content: "✓";
+      position: absolute;
+      top: 2px;
+      right: 4px;
+      font-size: 0.55rem;
+      color: var(--green);
+      font-weight: bold;
+    }
+    .map-card.empty { border-color: var(--gold); border-style: dashed; }
+    .map-card.empty::after {
+      content: "vacía";
+      position: absolute;
+      top: 2px;
+      right: 3px;
+      font-size: 0.48rem;
+      color: #9b7b2e;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .map-card.missing { border-style: dashed; border-color: #c9b997; background: rgba(255, 253, 247, 0.32); }
+    .map-card.missing .fallback { color: #b3a488; }
+    .fallback { font-family: "Castoro", Georgia, serif; font-size: 1.4rem; line-height: 1; }
+
+    .info-card {
+      display: grid;
+      gap: 0.55rem;
+      padding: 1.1rem 1.2rem;
+      background: rgba(255, 253, 247, 0.62);
+      border: 2px solid rgba(190, 163, 92, 0.55);
+      border-radius: 14px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .info-card strong { color: var(--green); }
+
+    .real-preview {
+      padding: 1rem 1.2rem;
+      background: rgba(255, 253, 247, 0.62);
+      border: 2px solid rgba(190, 163, 92, 0.55);
+      border-radius: 14px;
+    }
+    .real-preview summary {
+      cursor: pointer;
+      color: var(--green);
+      font-size: 0.95rem;
+      font-weight: bold;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+    .real-preview summary::-webkit-details-marker { display: none; }
+    .real-preview summary::after { content: "＋"; font-size: 1.1rem; }
+    .real-preview[open] summary::after { content: "−"; }
+    .real-sample {
+      margin-top: 0.8rem;
+      padding: 1rem;
+      overflow: hidden;
+      background: #fffaf0;
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      font-family: "Laufont", "Castoro", serif;
+      font-size: 3.2rem;
+      line-height: 2.4;
+      white-space: nowrap;
+    }
+    .real-note { margin: 0.7rem 0 0; color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-top: 2.2rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.3rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--green); color: #fff; box-shadow: 0 4px 14px rgba(2, 76, 70, 0.35); }
+    .btn-primary:hover { background: #036b62; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.55); color: var(--red-dark); border: 2px solid var(--gold); }
+    .btn-secondary:hover { background: #fffaf0; }
+
+    .footer {
+      margin-top: 2.8rem;
+      padding-top: 1.2rem;
+      border-top: 2px solid rgba(190, 163, 92, 0.5);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.7;
+    }
+    .footer .heart { color: var(--red); }
+
+    @media (max-width: 560px) {
+      .gallery { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+      .glyph-art { height: 84px; }
+      .map-grid { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
+      .real-sample { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <a class="back" href="index.html">← Volver al calendario</a>
+      <span class="file-chip">Laufont-Regular.ttf</span>
+    </div>
+
+    <header class="hero">
+      <p class="kicker">Vista previa de tipografía</p>
+      <h1>Lau font</h1>
+      <p class="hero-sub">Tus primeras letras, vistas de cerca. Aquí puedes ver cada trazo con claridad y descubrir qué caracteres ya forman parte de tu archivo.</p>
+      <div class="stats">
+        <span class="stat"><strong>10</strong> caracteres visibles</span>
+        <span class="stat"><strong>2</strong> vacíos</span>
+        <span class="stat"><strong>89</strong> pendientes</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="section-head">
+          <h2>Tus letras</h2>
+          <p class="section-note">Cada letra centrada para apreciar su forma</p>
+        </div>
+        <div class="gallery"><article class="glyph-card"><div class="glyph-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-41"></use></svg></div><div class="glyph-label">A</div></article><article class="glyph-card"><div class="glyph-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-42"></use></svg></div><div class="glyph-label">B</div></article><article class="glyph-card"><div class="glyph-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-43"></use></svg></div><div class="glyph-label">C</div></article><article class="glyph-card"><div class="glyph-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-44"></use></svg></div><div class="glyph-label">D</div></article><article class="glyph-card"><div class="glyph-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-45"></use></svg></div><div class="glyph-label">E</div></article><article class="glyph-card"><div class="glyph-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-46"></use></svg></div><div class="glyph-label">F</div></article><article class="glyph-card"><div class="glyph-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-6B"></use></svg></div><div class="glyph-label">k</div></article><article class="glyph-card"><div class="glyph-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-6C"></use></svg></div><div class="glyph-label">l</div></article><article class="glyph-card"><div class="glyph-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-74"></use></svg></div><div class="glyph-label">t</div></article><article class="glyph-card"><div class="glyph-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-2A"></use></svg></div><div class="glyph-label">*</div></article></div>
+        <div class="legend">
+          <span><i></i> Incluida en tu fuente</span>
+          <span><i class="empty-key"></i> En el archivo pero vacía</span>
+          <span><i class="missing-key"></i> Aún pendiente</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Mapa de caracteres</h2>
+          <p class="section-note">Lo que ya existe y lo que falta</p>
+        </div>
+        <section class="map-group"><div class="map-group-head"><h3>Mayúsculas</h3><span>6 visibles · 1 vacía de 26</span></div><div class="map-grid"><div class="map-card visible" title="Incluida en tu fuente"><div class="map-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-41"></use></svg></div></div><div class="map-card visible" title="Incluida en tu fuente"><div class="map-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-42"></use></svg></div></div><div class="map-card visible" title="Incluida en tu fuente"><div class="map-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-43"></use></svg></div></div><div class="map-card visible" title="Incluida en tu fuente"><div class="map-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-44"></use></svg></div></div><div class="map-card visible" title="Incluida en tu fuente"><div class="map-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-45"></use></svg></div></div><div class="map-card visible" title="Incluida en tu fuente"><div class="map-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-46"></use></svg></div></div><div class="map-card empty" title="La letra está en el archivo, pero no tiene trazo"><div class="map-art"><span class="fallback">G</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">H</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">I</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">J</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">K</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">L</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">M</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">N</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">O</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">P</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">Q</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">R</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">S</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">T</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">U</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">V</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">W</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">X</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">Y</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">Z</span></div></div></div></section><section class="map-group"><div class="map-group-head"><h3>Minúsculas</h3><span>3 visibles · 1 vacía de 26</span></div><div class="map-grid"><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">a</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">b</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">c</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">d</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">e</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">f</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">g</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">h</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">i</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">j</span></div></div><div class="map-card visible" title="Incluida en tu fuente"><div class="map-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-6B"></use></svg></div></div><div class="map-card visible" title="Incluida en tu fuente"><div class="map-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-6C"></use></svg></div></div><div class="map-card empty" title="La letra está en el archivo, pero no tiene trazo"><div class="map-art"><span class="fallback">m</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">n</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">o</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">p</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">q</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">r</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">s</span></div></div><div class="map-card visible" title="Incluida en tu fuente"><div class="map-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-74"></use></svg></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">u</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">v</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">w</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">x</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">y</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">z</span></div></div></div></section><section class="map-group"><div class="map-group-head"><h3>Números</h3><span>0 visibles de 10</span></div><div class="map-grid"><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">0</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">1</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">2</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">3</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">4</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">5</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">6</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">7</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">8</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">9</span></div></div></div></section><section class="map-group"><div class="map-group-head"><h3>Signos</h3><span>1 visible de 39</span></div><div class="map-grid"><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">Á</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">É</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">Í</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">Ó</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">Ú</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">Ü</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">Ñ</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">á</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">é</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">í</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">ó</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">ú</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">ü</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">ñ</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">¿</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">¡</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">.</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">,</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">;</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">:</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">!</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">?</span></div></div><div class="map-card visible" title="Incluida en tu fuente"><div class="map-art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-2A"></use></svg></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">#</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">@</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">&amp;</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">(</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">)</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">[</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">]</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">{</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">}</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">&lt;</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">&gt;</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">_</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">+</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">-</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">=</span></div></div><div class="map-card missing" title="Aún no incluida en el archivo"><div class="map-art"><span class="fallback">/</span></div></div></div></section>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Estado del archivo</h2>
+          <p class="section-note">Un vistazo rápido</p>
+        </div>
+        <div class="info-card">
+          <span><strong>Fuente:</strong> Lau font · Regular</span>
+          <span><strong>Caracteres en el archivo:</strong> 12 (incluyendo espacio, G y m vacíos)</span>
+          <span><strong>Caracteres visibles:</strong> A, B, C, D, E, F, k, l, t, *</span>
+          <span><strong>Nota:</strong> las letras están dibujadas en escalas y posiciones muy distintas. La galería las centra para que puedas ver los trazos; la fuente real todavía necesita ajustar tamaño y línea base en Glyphr Studio.</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <details class="real-preview">
+          <summary>Ver cómo se comporta el .ttf actual al escribir</summary>
+          <div class="real-sample">ABCDEFG klmt</div>
+          <p class="real-note">El archivo actual tiene métricas irregulares: algunas letras quedan superpuestas o fuera de la línea. Esto es normal en una fuente en progreso; se corrige ajustando el tamaño y la línea base de cada glifo en Glyphr Studio.</p>
+        </details>
+      </section>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="Laufont-Regular.ttf" download>Descargar .ttf</a>
+        <a class="btn btn-secondary" href="https://glyphrstudio.com/" target="_blank" rel="noopener">Seguir en Glyphr Studio</a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Hecho con cariño <span class="heart">♥</span></p>
+      <p>© 2026 Wabi®</p>
+    </footer>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="g-41" viewBox="0 0 100 100"><g transform="translate(20.74,280.08) scale(0.06634,-0.06634)"><path d="M-177 2941 28 3182 216 3640 373 4086 -177 2941ZM395 4007 448 3396 504 2911 775 2850 395 4007ZM-103 3326 221 3653 421 3378 657 3540 -103 3326Z"/></g></symbol><symbol id="g-42" viewBox="0 0 100 100"><g transform="translate(9.55,92.76) scale(0.05031,-0.05031)"><path d="M-11 35V823L-7 1575L70 1526L92 35H-11ZM47 1521 146 1607 345 1665 543 1517 565 1264 421 1355 327 1472 200 1449 151 1332 290 1233 417 1143 556 1233 457 1292 47 1521ZM79 976 300 1048 538 1129 800 1030 827 517 705 143 376 129 182 102 43 319 79 976ZM277 719 475 864 651 688 471 499 309 611 218 1008 61 1292 38 990 277 719Z"/></g></symbol><symbol id="g-43" viewBox="0 0 100 100"><g transform="translate(9.12,255.99) scale(0.05816,-0.05816)"><path d="M889 3972 640 4247 24 4042 889 3972ZM28 4024 24 3487 11 3147H290L194 3719L286 4046L28 4024ZM234 3365 531 3112 880 3208 876 2985 382 2837 -2 3099 234 3365Z"/></g></symbol><symbol id="g-44" viewBox="0 0 100 100"><g transform="translate(17.92,236.74) scale(0.05187,-0.05187)"><path d="M421 4391 164 3662 -172 2893 421 4391ZM434 4291 937 4313 1085 3706 814 2920 225 2810 -46 3059H-20L434 4291ZM504 4042 242 3225 2 3509 456 3147 745 3452 889 3780 836 4129 504 4042ZM-124 3011 -33 3068 434 4308 404 4369 -124 3011Z"/></g></symbol><symbol id="g-45" viewBox="0 0 100 100"><g transform="translate(4.55,272.60) scale(0.06175,-0.06175)"><path d="M212 4260 1002 4256 980 4138 138 4112 212 4260ZM172 4269 72 3326 107 3081 290 4134 172 4269ZM190 3828 775 3872 771 3675 168 3767 190 3828ZM138 3304 819 3291 758 2941 120 3221 138 3304Z"/></g></symbol><symbol id="g-46" viewBox="0 0 100 100"><g transform="translate(27.18,248.70) scale(0.05427,-0.05427)"><path d="M37 4417 -172 2906 172 2981 111 4396 37 4417ZM33 4374Q190 4382 310 4388Q429 4394 517 4399Q605 4403 666 4407Q727 4410 766 4412Q805 4414 827 4415Q848 4416 858 4416Q867 4417 869 4417Q871 4417 871 4417L893 4147L59 4282Q59 4282 49 4283Q40 4283 23 4284Q7 4285 -15 4287Q-37 4288 -63 4290Q-89 4292 -116 4294Q-143 4297 -170 4300Q-198 4302 -223 4305Q-248 4308 -269 4312Q-290 4315 -305 4318Q-320 4322 -327 4326Q-335 4329 -333 4333Q-331 4337 -317 4341Q-303 4345 -276 4349Q-249 4353 -207 4357Q-164 4362 -105 4366Q-45 4370 33 4374ZM90 3924 731 3959 714 3758 90 3924Z"/></g></symbol><symbol id="g-6B" viewBox="0 0 100 100"><g transform="translate(23.41,137.02) scale(0.02858,-0.02858)"><path d="M103 4461 299 4444 85 3199 277 3251 103 4461ZM229 4003 657 4452 600 4479 203 4173 229 4003ZM238 3998 640 3426 544 3317 194 3863 238 3998ZM-504 1610Z"/></g></symbol><symbol id="g-6C" viewBox="0 0 100 100"><g transform="translate(25.24,85.85) scale(0.04295,-0.04295)"><path d="M0 1550H100V0H0V1550ZM-334 1789 -378 1596 -290 1479 -129 1369 177 1417 221 1518 -33 1465 -229 1492 -317 1631 -334 1789ZM81 7 -116 -72 -207 86 -94 251H63L1041 -120L238 -54L81 7Z"/></g></symbol><symbol id="g-74" viewBox="0 0 100 100"><g transform="translate(6.85,288.18) scale(0.06156,-0.06156)"><path d="M461 4326 221 3203 631 3208 605 4535 461 4326ZM37 4356Q42 4313 46 4280Q49 4247 52 4222Q55 4198 57 4181Q59 4165 60 4154Q61 4143 62 4137Q62 4131 63 4129Q63 4126 63 4125Q63 4125 63 4125L583 4260L950 4365L941 4103Q941 4103 931 4108Q920 4114 901 4123Q882 4133 855 4146Q829 4159 796 4175Q763 4191 726 4208Q689 4226 648 4244Q607 4263 565 4281Q522 4299 479 4317Q436 4334 394 4349Q352 4365 312 4378Q272 4391 235 4400Q199 4409 167 4414Q136 4419 111 4419Q86 4418 68 4412Q51 4405 43 4391Q35 4378 37 4356Z"/></g></symbol><symbol id="g-2A" viewBox="0 0 100 100"><g transform="translate(-8.15,572.08) scale(0.13828,-0.13828)"><path d="M382 4037 286 3898 426 3688 596 3933 238 3723 552 3575 282 3989 487 4072 286 3500 146 3832 579 3745 124 3649 583 4024 138 3933 522 3479 382 4037Z"/></g></symbol>
+    </defs>
+  </svg>
+</body>
+</html>
