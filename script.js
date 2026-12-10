@@ -187,6 +187,19 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 7) {
+    return {
+      day,
+      title: "Día 7",
+      blocks: [
+        {
+          image: "dia7.png",
+          caption: "Quick, Draw! es un experimento de Google con inteligencia artificial: te da una palabra y tienes 20 segundos para dibujarla mientras una red neuronal intenta adivinar qué es. A veces acierta y a veces no, pero cada dibujo la ayuda a aprender. Tus trazos también se suman al mayor conjunto de datos de garabatos del mundo, compartido para ayudar a la investigación. Es gratis y se juega directamente en el navegador. 🎨<br><br>En la foto te pidieron una estufa... y dibujaste un corazón 💛",
+          link: { url: "https://quickdraw.withgoogle.com/", label: "Jugar Quick, Draw!" },
+        },
+      ],
+    };
+  }
   return {
     day,
     title: `Día ${day}`,
