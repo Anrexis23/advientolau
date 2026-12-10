@@ -226,6 +226,28 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 9) {
+    return {
+      day,
+      title: "Día 9",
+      blocks: [
+        {
+          image: "ftdia9.jpeg",
+        },
+      ],
+    };
+  }
+  if (day === 10) {
+    return {
+      day,
+      title: "Día 10",
+      blocks: [
+        {
+          image: "dia10globo.jpeg",
+        },
+      ],
+    };
+  }
   return {
     day,
     title: `Día ${day}`,
