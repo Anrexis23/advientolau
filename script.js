@@ -267,6 +267,11 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           image: "dia10globo.jpeg",
           caption: "lol",
         },
+        {
+          book: true,
+          label: "Cuento: El gesto de la muerte",
+          text: "Jean Cocteau\n\nUn joven jardinero persa dice a su príncipe:\n\n-¡Sálvame! Encontré a la Muerte esta mañana. Me hizo un gesto de amenaza. Esta noche, por milagro, quisiera estar en Ispahán.\n\nEl bondadoso príncipe le presta sus caballos. Por la tarde, el príncipe encuentra a la Muerte y le pregunta:\n\n-Esta mañana ¿por qué hiciste a nuestro jardinero un gesto de amenaza?\n\n-No fue un gesto de amenaza -le responde- sino un gesto de sorpresa. Pues lo veía lejos de Ispahán esta mañana y debo tomarlo esta noche en Ispahán.\n\nFIN",
+        },
       ],
     };
   }
