@@ -268,6 +268,11 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           caption: "lol",
         },
         {
+          image: "dia10regalo.png",
+          glow: true,
+          caption: "Revisa la bandeja de Steam para obtener Golf With Your Friends 🎮",
+        },
+        {
           book: true,
           label: "Cuento: El gesto de la muerte",
           text: "Jean Cocteau\n\nUn joven jardinero persa dice a su príncipe:\n\n-¡Sálvame! Encontré a la Muerte esta mañana. Me hizo un gesto de amenaza. Esta noche, por milagro, quisiera estar en Ispahán.\n\nEl bondadoso príncipe le presta sus caballos. Por la tarde, el príncipe encuentra a la Muerte y le pregunta:\n\n-Esta mañana ¿por qué hiciste a nuestro jardinero un gesto de amenaza?\n\n-No fue un gesto de amenaza -le responde- sino un gesto de sorpresa. Pues lo veía lejos de Ispahán esta mañana y debo tomarlo esta noche en Ispahán.\n\nFIN",
@@ -567,7 +572,9 @@ function renderBlock(b, day) {
     return `<div class="modal-block"><div class="gift-card"><div class="gift-emoji">${b.emoji}</div><div class="gift-title">${b.title}</div><div class="gift-brand">${b.brand}</div><div class="gift-note">Vale por un pedido a Wabi 💛</div></div></div>`;
   }
   const imgHtml = b.image
-    ? `<img src="${b.image}" alt="Día ${day}" onerror="this.style.display='none'" />`
+    ? (b.glow
+        ? `<div class="glow-frame"><div class="glow-img"><img src="${b.image}" alt="Día ${day}" onerror="this.style.display='none'" /></div><span class="sparkle sparkle-a">✨</span><span class="sparkle sparkle-b">✨</span><span class="sparkle sparkle-c">✨</span></div>`
+        : `<img src="${b.image}" alt="Día ${day}" onerror="this.style.display='none'" />`)
     : `<div style="aspect-ratio:4/3;background:#ddd;border:2px dashed var(--gold,#bea35c);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#666;margin-bottom:.6rem;">🖼️ (placeholder de imagen)</div>`;
   const linkHtml = b.link
     ? `<a class="link" href="${b.link.url}" target="_blank" rel="noopener">${b.link.label}</a>`
