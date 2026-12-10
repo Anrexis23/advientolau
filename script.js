@@ -220,7 +220,7 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
         },
         {
           image: "dia8.png",
-          caption: "skribbl.io es un juego gratis de dibujar y adivinar en línea, tipo Pictionary. Cada ronda, un jugador recibe una palabra y tiene que dibujarla mientras los demás intentan adivinarla por el chat. Quien acierta y quien dibuja bien suman puntos, y al final gana quien tenga más. Se puede jugar con desconocidos o crear una sala privada con amigos. Es gratis, funciona en el navegador y también tiene versión para móvil. 🎨<br><br>En la captura, wabi ya está en la ronda 2 y el helado va tomando forma 🍦",
+          caption: "skribbl.io es un juego gratis de dibujar y adivinar en línea, tipo Pictionary. Cada ronda, un jugador recibe una palabra y tiene que dibujarla mientras los demás intentan adivinarla por el chat. Quien acierta y quien dibuja bien suman puntos, y al final gana quien tenga más. Se puede jugar con desconocidos o crear una sala privada con amigos. Es gratis, funciona en el navegador y también tiene versión para móvil. 🎨",
           link: { url: "https://skribbl.io/", label: "Jugar skribbl.io" },
         },
       ],
@@ -233,6 +233,11 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       blocks: [
         {
           image: "ftdia9.jpeg",
+          caption: "Tortuguita :3",
+        },
+        {
+          image: "ftwikipediadia9.png",
+          link: { url: "https://es.wikipedia.org/wiki/Especial:Aleatoria", label: "Ir a una página aleatoria de la Wikipedia" },
         },
       ],
     };
@@ -244,6 +249,7 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       blocks: [
         {
           image: "dia10globo.jpeg",
+          caption: "lol",
         },
       ],
     };
