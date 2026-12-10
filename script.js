@@ -245,6 +245,11 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           link: { url: "https://es.wikipedia.org/wiki/Especial:Aleatoria", label: "Ir a una página aleatoria de la Wikipedia" },
         },
         {
+          book: true,
+          label: "Cuento: El hombre que aprendió a ladrar",
+          text: "Mario Benedetti\n\nLo cierto es que fueron años de arduo y pragmático aprendizaje, con lapsos de desalineamiento en los que estuvo a punto de desistir. Pero al fin triunfó la perseverancia y Raimundo aprendió a ladrar. No a imitar ladridos, como suelen hacer algunos chistosos o que se creen tales, sino verdaderamente a ladrar. ¿Qué lo había impulsado a ese adiestramiento? Ante sus amigos se autoflagelaba con humor: “La verdad es que ladro por no llorar”. Sin embargo, la razón más valedera era su amor casi franciscano hacia sus hermanos perros. Amor es comunicación.\n\n¿Cómo amar entonces sin comunicarse?\n\nPara Raimundo representó un día de gloria cuando su ladrido fue por fin comprendido por Leo, su hermano perro, y (algo más extraordinario aún) él comprendió el ladrido de Leo. A partir de ese día Raimundo y Leo se tendían, por lo general en los atardeceres, bajo la glorieta y dialogaban sobre temas generales. A pesar de su amor por los hermanos perros, Raimundo nunca había imaginado que Leo tuviera una tan sagaz visión del mundo.\n\nPor fin, una tarde se animó a preguntarle, en varios sobrios ladridos: “Dime, Leo, con toda franqueza: ¿qué opinás de mi forma de ladrar?”. La respuesta de Leo fue bastante escueta y sincera: “Yo diría que lo haces bastante bien, pero tendrás que mejorar. Cuando ladras, todavía se te nota el acento humano.”\n\nFIN",
+        },
+        {
           card: true,
           emoji: "🐥",
           title: "Token para pedirle lo que sea",
