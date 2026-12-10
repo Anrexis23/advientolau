@@ -204,6 +204,19 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 8) {
+    return {
+      day,
+      title: "Día 8",
+      blocks: [
+        {
+          image: "dia8.png",
+          caption: "skribbl.io es un juego gratis de dibujar y adivinar en línea, tipo Pictionary. Cada ronda, un jugador recibe una palabra y tiene que dibujarla mientras los demás intentan adivinarla por el chat. Quien acierta y quien dibuja bien suman puntos, y al final gana quien tenga más. Se puede jugar con desconocidos o crear una sala privada con amigos. Es gratis, funciona en el navegador y también tiene versión para móvil. 🎨<br><br>En la captura, wabi ya está en la ronda 2 y el helado va tomando forma 🍦",
+          link: { url: "https://skribbl.io/", label: "Jugar skribbl.io" },
+        },
+      ],
+    };
+  }
   return {
     day,
     title: `Día ${day}`,
