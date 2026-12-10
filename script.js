@@ -244,6 +244,12 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           image: "ftwikipediadia9.png",
           link: { url: "https://es.wikipedia.org/wiki/Especial:Aleatoria", label: "Ir a una página aleatoria de la Wikipedia" },
         },
+        {
+          card: true,
+          emoji: "🐥",
+          title: "Token para pedirle lo que sea",
+          brand: "Wabi",
+        },
       ],
     };
   }
