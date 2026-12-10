@@ -201,6 +201,11 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           caption: "Quick, Draw! es un experimento de Google con inteligencia artificial: te da una palabra y tienes 20 segundos para dibujarla mientras una red neuronal intenta adivinar qué es. A veces acierta y a veces no, pero cada dibujo la ayuda a aprender. Tus trazos también se suman al mayor conjunto de datos de garabatos del mundo, compartido para ayudar a la investigación. Es gratis y se juega directamente en el navegador. 🎨<br><br>En la foto te pidieron una estufa... y dibujaste un corazón 💛",
           link: { url: "https://quickdraw.withgoogle.com/", label: "Jugar Quick, Draw!" },
         },
+        {
+          book: true,
+          label: "Cuento: La oveja negra",
+          text: "En un lejano país existió hace muchos años una Oveja negra. Fue fusilada.\n\nUn siglo después, el rebaño arrepentido le levantó una estatua ecuestre que quedó muy bien en el parque.\n\nAsí, en lo sucesivo, cada vez que aparecían ovejas negras eran rápidamente pasadas por las armas para que las futuras generaciones de ovejas comunes y corrientes pudieran ejercitarse también en la escultura.",
+        },
       ],
     };
   }
