@@ -280,6 +280,19 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 11) {
+    return {
+      day,
+      title: "Día 11",
+      blocks: [
+        {
+          image: "dia11.png",
+          caption: "Radio Garden es un proyecto gratis que convierte el mundo en una radio gigante: giras el globo, te acercas a cualquier ciudad y escuchas en vivo sus emisoras locales. No hay que registrarse y funciona directo en el navegador. 🌍🎧<br><br>En la captura suena ALR Jazz Radio, desde Cartagena de Indias, Colombia 🎷",
+          link: { url: "https://radio.garden/", label: "Jugar radio.garden" },
+        },
+      ],
+    };
+  }
   return {
     day,
     title: `Día ${day}`,
