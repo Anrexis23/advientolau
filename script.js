@@ -326,7 +326,7 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       blocks: [
         {
           image: "dia14.png",
-          caption: "Music-Map es un mapa interactivo de artistas: escribes el nombre de un cantante o banda y te muestra un mapa con otros artistas parecidos, ordenados según su similitud. Al hacer clic en cualquiera de ellos, el mapa se centra en ese artista y puedes seguir descubriendo música nueva. Es gratis y funciona directamente en el navegador. 🎵🗺️<br><br>En la captura se ven Daddy Yankee, Morad, Beny Jr, El Alfa y muchos más.",
+          caption: "Music-Map es un mapa interactivo de artistas: escribes el nombre de un cantante o banda y te muestra un mapa con otros artistas parecidos, ordenados según su similitud. Al hacer clic en cualquiera de ellos, el mapa se centra en ese artista y puedes seguir descubriendo música nueva. Es gratis y funciona directamente en el navegador. 🎵🗺️",
           link: { url: "https://www.music-map.com/", label: "Abrir Music-Map" },
         },
       ],
