@@ -329,6 +329,13 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           caption: "Music-Map es un mapa interactivo de artistas: escribes el nombre de un cantante o banda y te muestra un mapa con otros artistas parecidos, ordenados según su similitud. Al hacer clic en cualquiera de ellos, el mapa se centra en ese artista y puedes seguir descubriendo música nueva. Es gratis y funciona directamente en el navegador. 🎵🗺️",
           link: { url: "https://www.music-map.com/", label: "Abrir Music-Map" },
         },
+        {
+          card: true,
+          emoji: "🎧",
+          title: "Token para que Wabi te haga un beat",
+          brand: "Wabi",
+          note: "Vale por un beat. Dale a Wabi un género y un tema.",
+        },
       ],
     };
   }
@@ -621,7 +628,8 @@ function renderBlock(b, day) {
     </div></div>`;
   }
   if (b.card) {
-    return `<div class="modal-block"><div class="gift-card"><div class="gift-emoji">${b.emoji}</div><div class="gift-title">${b.title}</div><div class="gift-brand">${b.brand}</div><div class="gift-note">Vale por un pedido a Wabi 💛</div></div></div>`;
+    const note = b.note || "Vale por un pedido a Wabi 💛";
+    return `<div class="modal-block"><div class="gift-card"><div class="gift-emoji">${b.emoji}</div><div class="gift-title">${b.title}</div><div class="gift-brand">${b.brand}</div><div class="gift-note">${note}</div></div></div>`;
   }
   const imgHtml = b.image
     ? (b.glow
