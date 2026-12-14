@@ -306,6 +306,19 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 13) {
+    return {
+      day,
+      title: "Día 13",
+      blocks: [
+        {
+          image: "dia13.png",
+          caption: "NUKEMAP es una herramienta educativa que simula explosiones nucleares en cualquier lugar del mundo. Eliges el punto en el mapa, el tipo de bomba y la altura de la explosión, y muestra el alcance de la bola de fuego, la onda expansiva, la radiación y una estimación de las víctimas. ☢️🗺️",
+          link: { url: "https://nuclearsecrecy.com/nukemap/", label: "Abrir NUKEMAP" },
+        },
+      ],
+    };
+  }
   return {
     day,
     title: `Día ${day}`,
