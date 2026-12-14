@@ -326,6 +326,11 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           caption: "NUKEMAP es una herramienta educativa que simula explosiones nucleares en cualquier lugar del mundo. Eliges el punto en el mapa, el tipo de bomba y la altura de la explosión, y muestra el alcance de la bola de fuego, la onda expansiva, la radiación y una estimación de las víctimas. ☢️🗺️",
           link: { url: "https://nuclearsecrecy.com/nukemap/", label: "Abrir NUKEMAP" },
         },
+        {
+          book: true,
+          label: "Cuento: Tren de la mañana",
+          text: "Thomas Bernhard\n\nSentados en el tren de la mañana, miramos por la ventanilla precisamente cuando pasamos por el barranco al que, hace quince años, cayó el grupo de colegiales con el que íbamos de excursión a la cascada, y pensamos en que nosotros nos salvamos pero los otros, sin embargo, están muertos para siempre. La profesora que llevaba a nuestro grupo a la cascada se ahorcó inmediatamente después de la sentencia de la Audiencia de Salzburgo, que fue de ocho años de prisión. Cuando el tren pasa por ese sitio, oímos, con los gritos del grupo, nuestros propios gritos.\n\nFIN",
+        },
       ],
     };
   }
