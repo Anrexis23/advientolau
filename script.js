@@ -303,6 +303,11 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           caption: "BitEdit es una página para modificar los archivos de BitLife. Te permite desencriptar el archivo MONETIZATIONVARS, editar sus datos y volver a encriptarlo para usarlo en el juego. Es gratis y funciona directamente en el navegador. 🛠️🎮",
           link: { url: "https://bitedit.pages.dev/", label: "Abrir BitEdit" },
         },
+        {
+          book: true,
+          label: "Cuento: Los ojos culpables",
+          text: "Ah’med el Qalyubi\n\nCuentan que un hombre compró a una muchacha por cuatro mil denarios. Un día la miró y echó a llorar. La muchacha le preguntó por qué lloraba; él respondió:\n\n-Tienes tan bellos ojos que me olvido de adorar a Dios.\n\nCuando quedó sola, la muchacha se arrancó los ojos. Al verla en ese estado el hombre se afligió y le dijo:\n\n-¿Por qué te has maltratado así? Has disminuido tu valor.\n\nElla le respondió:\n\n-No quiero que haya nada en mí que te aparte de adorar a Dios.\n\nA la noche, el hombre oyó en sueños una voz que le decía:\n\n-La muchacha disminuyó su valor para ti, pero lo aumentó para nosotros y te la hemos tomado.\n\nAl despertar, encontró cuatro mil denarios bajo la almohada. La muchacha estaba muerta.\n\nFIN",
+        },
       ],
     };
   }
