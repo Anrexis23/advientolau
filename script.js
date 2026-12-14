@@ -290,6 +290,11 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           caption: "Radio Garden es un proyecto gratis que convierte el mundo en una radio gigante: giras el globo, te acercas a cualquier ciudad y escuchas en vivo sus emisoras locales. No hay que registrarse y funciona directo en el navegador. 🌍🎧<br><br>En la captura suena ALR Jazz Radio, desde Cartagena de Indias, Colombia 🎷",
           link: { url: "https://radio.garden/", label: "Jugar radio.garden" },
         },
+        {
+          book: true,
+          label: "Cuento: Orfeo y las sirenas",
+          text: "Apolodoro de Atenas\n\nCuando los Argonautas pasaron en su nave por el sitio fatal, las sirenas cantaron para atraerles; pero Orfeo cantó con más dulzura y las eclipsó con los acentos de su lira. Y, como según tenía dispuesto el destino, la vida de las sirenas debía cesar en el momento que alguien escuchara sus cantos sin sentir el hechizo que estos producían, se precipitaron al mar y quedaron convertidas en rocas.\n\nFIN",
+        },
       ],
     };
   }
