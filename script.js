@@ -293,6 +293,19 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 12) {
+    return {
+      day,
+      title: "Día 12",
+      blocks: [
+        {
+          image: "dia12.png",
+          caption: "BitEdit es una página para modificar los archivos de BitLife. Te permite desencriptar el archivo MONETIZATIONVARS, editar sus datos y volver a encriptarlo para usarlo en el juego. Es gratis y funciona directamente en el navegador. 🛠️🎮",
+          link: { url: "https://bitedit.pages.dev/", label: "Abrir BitEdit" },
+        },
+      ],
+    };
+  }
   return {
     day,
     title: `Día ${day}`,
