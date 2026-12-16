@@ -369,6 +369,11 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           caption: "Un tres en raya personalizado hecho para ti: elige tu ficha, corazón o gatito, y juega. 💗🐱<br><br>Descarga el juego para Windows (94 MB) y ábrelo para jugar.",
           link: { url: "TresEnRaya.exe", label: "Descargar TresEnRaya.exe", download: true },
         },
+        {
+          book: true,
+          label: "Cuento: Caballo imaginando a Dios",
+          text: "Augusto Monterroso\n\n“A pesar de lo que digan, la idea de un cielo habitado por Caballos y presidido por un Dios con figura equina repugna al buen gusto y a la lógica más elemental, razonaba los otros días el caballo.\n\nTodo el mundo sabe -continuaba en su razonamiento- que si los Caballos fuéramos capaces de imaginar a Dios lo imaginaríamos en forma de Jinete.”\n\nFIN",
+        },
       ],
     };
   }
