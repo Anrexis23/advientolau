@@ -359,6 +359,19 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 16) {
+    return {
+      day,
+      title: "Día 16",
+      blocks: [
+        {
+          image: "dia16.png",
+          caption: "Un tres en raya personalizado hecho para ti: elige tu ficha, corazón o gatito, y juega. 💗🐱<br><br>Descarga el juego para Windows (94 MB) y ábrelo para jugar.",
+          link: { url: "TresEnRaya.exe", label: "Descargar TresEnRaya.exe", download: true },
+        },
+      ],
+    };
+  }
   return {
     day,
     title: `Día ${day}`,
@@ -657,7 +670,9 @@ function renderBlock(b, day) {
         : `<img src="${b.image}" alt="Día ${day}" onerror="this.style.display='none'" />`)
     : `<div style="aspect-ratio:4/3;background:#ddd;border:2px dashed var(--gold,#bea35c);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#666;margin-bottom:.6rem;">🖼️ (placeholder de imagen)</div>`;
   const linkHtml = b.link
-    ? `<a class="link" href="${b.link.url}" target="_blank" rel="noopener">${b.link.label}</a>`
+    ? (b.link.download
+        ? `<a class="link" href="${b.link.url}" download>${b.link.label}</a>`
+        : `<a class="link" href="${b.link.url}" target="_blank" rel="noopener">${b.link.label}</a>`)
     : "";
   const captionHtml = b.caption ? `<p class="caption">${b.caption}</p>` : "";
   return `<div class="modal-block">${imgHtml}${captionHtml}${linkHtml}</div>`;
