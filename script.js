@@ -477,6 +477,10 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       title: "Día 20",
       blocks: [
         {
+          image: "dia20.jpeg",
+          caption: "💌💛",
+        },
+        {
           image: "dia20juego.png",
           caption: "Thirdle es un mini crucigrama diario: tienes seis intentos para resolverlo y empiezas con dos letras ya colocadas. Después de cada intento, las letras cambian de color para dar pistas: verde acierta letra y posición, naranja acierta la letra pero no la posición, morado pertenece a otra palabra y negro no se usa. También tiene modo bonus, ilimitado y otros juegos. 🧩",
           link: { url: "https://thirdle.org/", label: "Abrir Thirdle" },
