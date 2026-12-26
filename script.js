@@ -412,6 +412,11 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           caption: "👀💛",
         },
         {
+          image: "dia17juego.png",
+          caption: "Optical Toys es una colección gratis de ilusiones ópticas y juguetes que engañan al cerebro, creada por Toms Toys. Cada tarjeta abre una ilusión interactiva distinta: líneas que parecen torcidas, círculos que parecen moverse, caras que se transforman en monstruos, un tono que sube sin parar y muchas más. No hay que registrarse y funciona directo en el navegador. 👀🧠",
+          link: { url: "https://optical.toys/", label: "Abrir Optical Toys" },
+        },
+        {
           book: true,
           label: "Cuento: Catequesis",
           text: "Marco Denevi\n\n-El hombre -enseñó el Maestro- es un ser débil.\n\n-Ser débil -propagó el apóstol- es ser un cómplice.\n\n-Ser cómplice -sentenció el Gran Inquisidor- es un criminal.\n\nFIN",
