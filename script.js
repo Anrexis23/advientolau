@@ -457,7 +457,7 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       blocks: [
         {
           image: "dia19.png",
-          caption: "Pug in a Rug es un sitio de The Useless Web que solo tiene un pug envuelto en una cobija y un contador de cuántos segundos llevas «honrando al pug». Mientras más tiempo te quedas mirándolo, más sube tu rango como su asistente. No hay nada que resolver: es puro ver al perrito. 🐶💛",
+          caption: "Pug in a Rug es un sitio de The Useless Web que solo tiene un pug envuelto en una cobija y un contador de cuántos segundos llevas «honrando al pug». Mientras más tiempo te quedas mirándolo, más sube tu rango como su asistente.",
           link: { url: "https://puginarug.com/", label: "Abrir Pug in a Rug" },
         },
         {
