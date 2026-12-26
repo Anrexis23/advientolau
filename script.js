@@ -445,6 +445,19 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 20) {
+    return {
+      day,
+      title: "Día 20",
+      blocks: [
+        {
+          book: true,
+          label: "Poema: Romance de doña Alda",
+          text: "Anónimo español - c. 1500\n\nEn París está doña Alda\nla esposa de don Roldán,\ntrescientas damas con ella\npara bien la acompañar:\ntodas visten un vestido,\ntodas calzan un calzar,\ntodas comen a una mesa,\ntodas comían de un pan,\nsino era sola doña Alda,\nque era la mayoral.\nLas ciento hilaban oro,\nlas ciento tejen cendal,\nlas ciento instrumentos tañen,\npara doña Alda holgar.\nAl son de los instrumentos\ndoña Alda adormido se ha:\nensoñado había un sueño,\nun sueño de gran pesar.\nRecordó despavorida\ny con un pavor muy grand,\nlos gritos daba tan grandes\nque se oían en la ciudad.\nAllí hablaron sus doncellas,\nbien oiréis lo que dirán:\n—¿Qué es aquesto, mi señora?\n¿quién es el que os hizo mal?\n—Un sueño soñé, doncellas,\nque me ha dado gran pesar;\nque me veía en un monte\nen un desierto lugar:\nde so los montes muy altos\nun azor vide volar,\ntras dél viene una aguililla\nque lo ahinca muy mal.\nEl azor con grande cuita,\nmetióse so mi brial;\nel águila con grande ira\nde allí lo iba a sacar;\ncon las uñas lo despluma,\ncon el pico lo deshaz.—\nAllí habló su camarera,\nbien oiréis lo que dirá:\n—Aquese sueño, señora,\nbien os lo entiendo soltar;\nel azor es vuestro esposo,\nque viene de allen la mar;\nel águila sedes vos,\ncon la cual ha de casar,\ny aquel monte es la iglesia\ndonde os han de velar.\n—Si así es, mi camarera,\nbien te lo entiendo pagar.—\nOtro día de mañana\ncartas de fuera le traen;\ntintas venían de dentro,\nde fuera escritas con sangre,\nque su Roldán era muerto\nen la caza de Roncesvalles.",
+        },
+      ],
+    };
+  }
   if (day === 24) {
     return {
       day,
