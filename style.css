@@ -2381,14 +2381,6 @@ main {
 	color: #f1d79c;
 	text-shadow: 0 1px 0 rgba(0,0,0,0.75);
 }
-.art-plaque-hint {
-	display: block;
-	margin-top: 0.12rem;
-	font-size: 0.7rem;
-	line-height: 1.4;
-	letter-spacing: 0.04em;
-	color: #d3c09a;
-}
 
 @media (max-width: 600px) {
 	.art-frame {
@@ -2407,9 +2399,6 @@ main {
 	}
 	.art-plaque-title {
 		font-size: 0.98rem;
-	}
-	.art-plaque-hint {
-		font-size: 0.66rem;
 	}
 }
 
