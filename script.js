@@ -477,9 +477,54 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       title: "Día 20",
       blocks: [
         {
+          image: "dia20juego.png",
+          caption: "Thirdle es un mini crucigrama diario: tienes seis intentos para resolverlo y empiezas con dos letras ya colocadas. Después de cada intento, las letras cambian de color para dar pistas: verde acierta letra y posición, naranja acierta la letra pero no la posición, morado pertenece a otra palabra y negro no se usa. También tiene modo bonus, ilimitado y otros juegos. 🧩",
+          link: { url: "https://thirdle.org/", label: "Abrir Thirdle" },
+        },
+        {
           book: true,
           label: "Poema: Romance de doña Alda",
           text: "Anónimo español - c. 1500\n\nEn París está doña Alda\nla esposa de don Roldán,\ntrescientas damas con ella\npara bien la acompañar:\ntodas visten un vestido,\ntodas calzan un calzar,\ntodas comen a una mesa,\ntodas comían de un pan,\nsino era sola doña Alda,\nque era la mayoral.\nLas ciento hilaban oro,\nlas ciento tejen cendal,\nlas ciento instrumentos tañen,\npara doña Alda holgar.\nAl son de los instrumentos\ndoña Alda adormido se ha:\nensoñado había un sueño,\nun sueño de gran pesar.\nRecordó despavorida\ny con un pavor muy grand,\nlos gritos daba tan grandes\nque se oían en la ciudad.\nAllí hablaron sus doncellas,\nbien oiréis lo que dirán:\n—¿Qué es aquesto, mi señora?\n¿quién es el que os hizo mal?\n—Un sueño soñé, doncellas,\nque me ha dado gran pesar;\nque me veía en un monte\nen un desierto lugar:\nde so los montes muy altos\nun azor vide volar,\ntras dél viene una aguililla\nque lo ahinca muy mal.\nEl azor con grande cuita,\nmetióse so mi brial;\nel águila con grande ira\nde allí lo iba a sacar;\ncon las uñas lo despluma,\ncon el pico lo deshaz.—\nAllí habló su camarera,\nbien oiréis lo que dirá:\n—Aquese sueño, señora,\nbien os lo entiendo soltar;\nel azor es vuestro esposo,\nque viene de allen la mar;\nel águila sedes vos,\ncon la cual ha de casar,\ny aquel monte es la iglesia\ndonde os han de velar.\n—Si así es, mi camarera,\nbien te lo entiendo pagar.—\nOtro día de mañana\ncartas de fuera le traen;\ntintas venían de dentro,\nde fuera escritas con sangre,\nque su Roldán era muerto\nen la caza de Roncesvalles.",
+        },
+      ],
+    };
+  }
+  if (day === 21) {
+    return {
+      day,
+      title: "Día 21",
+      blocks: [
+        {
+          image: "dia21juego.png",
+          caption: "Noillirk es un juego de Daily en el que hay que pensar como la mayoría: lees una pregunta y respondes lo primero que se te ocurra. Mientras más gente haya dado esa misma respuesta, más alto subes: la respuesta más popular suma 100 puntos, y tienes siete preguntas de 25 segundos cada una para llegar lo más alto posible. 🎈",
+          link: { url: "https://noillirk.org/", label: "Abrir Noillirk" },
+        },
+      ],
+    };
+  }
+  if (day === 22) {
+    return {
+      day,
+      title: "Día 22",
+      blocks: [
+        {
+          art: true,
+          image: "dia22.png",
+          title: "Para Lau by Wabi",
+          price: "1 millón de dólares",
+        },
+      ],
+    };
+  }
+  if (day === 23) {
+    return {
+      day,
+      title: "Día 23",
+      blocks: [
+        {
+          image: "dia23juego.png",
+          caption: "100,000 Stars es una visualización interactiva en 3D del vecindario estelar que rodea al Sol: reúne más de 100,000 estrellas cercanas y te deja girar, hacer zoom y explorar cada rincón desde el navegador. Fue creada para Google Chrome y es gratis. 🌌✨",
+          link: { url: "https://stars.chromeexperiments.com/", label: "Abrir 100,000 Stars" },
         },
       ],
     };
@@ -801,6 +846,28 @@ function renderBlock(b, day) {
       </button>
     </div>`;
   }
+  if (b.art) {
+    const title = escapeAttr(b.title || "Para Lau by Wabi");
+    const price = escapeAttr(b.price || "1 millón de dólares");
+    const img = escapeAttr(b.image || "");
+    return `<div class="modal-block">
+      <div class="art-piece" data-art role="button" tabindex="0" aria-expanded="false" aria-label="Obra de arte: ${title}. Activa para ver el precio.">
+        <figure class="art-frame">
+          <div class="art-image-wrap">
+            <img src="${img}" alt="${title}" onerror="this.style.display='none'" />
+            <div class="art-price">
+              <span class="art-price-label">Precio</span>
+              <span class="art-price-value">${price}</span>
+            </div>
+          </div>
+        </figure>
+        <div class="art-plaque">
+          <span class="art-plaque-title">${title}</span>
+          <span class="art-plaque-hint">Pasa el cursor o toca para ver el precio</span>
+        </div>
+      </div>
+    </div>`;
+  }
   if (b.bookLink) {
     return `<div class="modal-block"><a class="book-btn book-link" href="${b.url}" target="_blank" rel="noopener" aria-label="${b.label}" title="${b.label}"><span class="book-icon">📖</span></a></div>`;
   }
@@ -853,6 +920,7 @@ function openDay(day) {
     initRiddles();
     initCiphers();
     initMissions();
+    initArtPieces();
     markOpened(day);
   }
 
@@ -922,6 +990,22 @@ function initCiphers() {
       openCipher();
       const r = btn.getBoundingClientRect();
       lanzarDestellos(r.left + r.width / 2, r.top + r.height / 2, 14);
+    });
+  });
+}
+
+function initArtPieces() {
+  document.querySelectorAll("[data-art]").forEach(piece => {
+    const togglePrice = () => {
+      const open = piece.classList.toggle("show-price");
+      piece.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    piece.addEventListener("click", togglePrice);
+    piece.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        togglePrice();
+      }
     });
   });
 }

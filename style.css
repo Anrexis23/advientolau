@@ -2258,3 +2258,166 @@ main {
 		transition: none;
 	}
 }
+
+/* Obra de arte (Día 22) */
+.art-piece {
+	cursor: pointer;
+	outline: none;
+	-webkit-tap-highlight-color: transparent;
+}
+.art-frame {
+	position: relative;
+	margin: 0;
+	padding: 12px;
+	background: linear-gradient(145deg, #1f120c 0%, #4a2c18 24%, #b88f4b 48%, #5c3a21 72%, #24130c 100%);
+	border: 2px solid #8f7030;
+	border-radius: 8px;
+	box-shadow: 0 14px 30px rgba(0,0,0,0.36), inset 0 0 0 2px rgba(255,236,179,0.35), inset 0 0 0 5px rgba(30,17,10,0.35);
+	transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.art-image-wrap {
+	position: relative;
+	overflow: hidden;
+	border: 2px solid rgba(255,240,200,0.55);
+	background: #b41d1d;
+	box-shadow: inset 0 0 18px rgba(0,0,0,0.28);
+}
+.art-image-wrap img {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	transition: transform 0.5s ease, filter 0.3s ease;
+}
+.art-image-wrap::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(30,10,5,0.35), transparent 42%);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s ease;
+}
+.art-piece:hover .art-frame,
+.art-piece:focus-visible .art-frame,
+.art-piece.show-price .art-frame {
+	box-shadow: 0 18px 36px rgba(0,0,0,0.42), inset 0 0 0 2px rgba(255,236,179,0.42), inset 0 0 0 5px rgba(30,17,10,0.35), 0 0 26px rgba(240,213,138,0.26);
+}
+.art-piece:hover .art-image-wrap img,
+.art-piece:focus-visible .art-image-wrap img,
+.art-piece.show-price .art-image-wrap img {
+	transform: scale(1.025);
+}
+.art-piece:hover .art-image-wrap::after,
+.art-piece:focus-visible .art-image-wrap::after,
+.art-piece.show-price .art-image-wrap::after {
+	opacity: 1;
+}
+.art-piece:focus-visible .art-frame {
+	outline: 3px solid var(--gold-dark);
+	outline-offset: 4px;
+}
+.art-price {
+	position: absolute;
+	left: 50%;
+	bottom: 16px;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.1rem;
+	max-width: calc(100% - 24px);
+	padding: 0.55rem 0.95rem 0.58rem;
+	background: rgba(255,250,236,0.96);
+	border: 2px solid #b99b3d;
+	border-radius: 10px;
+	box-shadow: 0 0 0 3px rgba(255,250,240,0.5), 0 8px 20px rgba(0,0,0,0.42);
+	text-align: center;
+	opacity: 0;
+	transform: translate(-50%, 12px) scale(0.94);
+	pointer-events: none;
+	transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.art-piece:hover .art-price,
+.art-piece:focus-visible .art-price,
+.art-piece.show-price .art-price {
+	opacity: 1;
+	transform: translate(-50%, 0) scale(1);
+}
+.art-price-label {
+	font-size: 0.6rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: #8a7551;
+	line-height: 1.3;
+}
+.art-price-value {
+	font-family: "Ultra", serif;
+	font-size: clamp(0.98rem, 3.2vw, 1.26rem);
+	line-height: 1.25;
+	color: #7b1f2a;
+	white-space: nowrap;
+}
+.art-plaque {
+	width: fit-content;
+	max-width: 100%;
+	margin: 0.85rem auto 0;
+	padding: 0.55rem 1rem 0.5rem;
+	background: linear-gradient(135deg, #27170d 0%, #432816 52%, #27170d 100%);
+	border: 1px solid #b99b3d;
+	border-radius: 6px;
+	box-shadow: 0 5px 12px rgba(0,0,0,0.25), inset 0 0 0 2px rgba(185,155,61,0.22);
+	text-align: center;
+}
+.art-plaque-title {
+	display: block;
+	font-family: Georgia, "Times New Roman", serif;
+	font-style: italic;
+	font-size: 1.05rem;
+	line-height: 1.3;
+	letter-spacing: 0.04em;
+	color: #f1d79c;
+	text-shadow: 0 1px 0 rgba(0,0,0,0.75);
+}
+.art-plaque-hint {
+	display: block;
+	margin-top: 0.12rem;
+	font-size: 0.7rem;
+	line-height: 1.4;
+	letter-spacing: 0.04em;
+	color: #d3c09a;
+}
+
+@media (max-width: 600px) {
+	.art-frame {
+		padding: 9px;
+	}
+	.art-image-wrap {
+		border-width: 1px;
+	}
+	.art-price {
+		bottom: 12px;
+		padding: 0.48rem 0.75rem 0.5rem;
+	}
+	.art-plaque {
+		margin-top: 0.7rem;
+		padding: 0.5rem 0.85rem 0.46rem;
+	}
+	.art-plaque-title {
+		font-size: 0.98rem;
+	}
+	.art-plaque-hint {
+		font-size: 0.66rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.art-frame,
+	.art-image-wrap img,
+	.art-image-wrap::after,
+	.art-price {
+		transition: none;
+	}
+}
