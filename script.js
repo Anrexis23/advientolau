@@ -365,6 +365,10 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       title: "Día 15",
       blocks: [
         {
+          image: "ftdia15primera.jpeg",
+          caption: "🐧💛",
+        },
+        {
           image: "dia15.png",
           caption: "Long Doge Challenge es un juego gratis y sin sentido que convierte a un Doge pixelado en un perro interminable: haces scroll hacia abajo, el doge se estira cada vez más y tú vas juntando «wows». Tiene rarezas como los «LARGE wows», los wows arcoíris, los modos DogePrime y FibonacciDoge, y 100 «Secret Wows» escondidos por descubrir. No hay que registrarse y funciona directo en el navegador. 🐕✨",
           link: { url: "https://longdogechallenge.com/", label: "Jugar Long Doge Challenge" },
