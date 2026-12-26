@@ -384,6 +384,35 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 17) {
+    return {
+      day,
+      title: "Día 17",
+      blocks: [
+        {
+          image: "dia17.jpeg",
+          caption: "👀💛",
+        },
+        {
+          book: true,
+          label: "Cuento: Catequesis",
+          text: "Marco Denevi\n\n-El hombre -enseñó el Maestro- es un ser débil.\n\n-Ser débil -propagó el apóstol- es ser un cómplice.\n\n-Ser cómplice -sentenció el Gran Inquisidor- es un criminal.\n\nFIN",
+        },
+      ],
+    };
+  }
+  if (day === 24) {
+    return {
+      day,
+      title: "Día 24",
+      blocks: [
+        {
+          image: "dia24.jpeg",
+          caption: "Feliz Navidad, Lauren 🎄✨",
+        },
+      ],
+    };
+  }
   return {
     day,
     title: `Día ${day}`,
