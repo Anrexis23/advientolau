@@ -456,6 +456,11 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       title: "Día 19",
       blocks: [
         {
+          image: "dia19.png",
+          caption: "Pug in a Rug es un sitio de The Useless Web que solo tiene un pug envuelto en una cobija y un contador de cuántos segundos llevas «honrando al pug». Mientras más tiempo te quedas mirándolo, más sube tu rango como su asistente. No hay nada que resolver: es puro ver al perrito. 🐶💛",
+          link: { url: "https://puginarug.com/", label: "Abrir Pug in a Rug" },
+        },
+        {
           book: true,
           label: "Poema: Romance de rosa fresca",
           text: "Anónimo español - c. 1500\n\n—Rosa fresca, rosa fresca,\ntan garrida y con amor,\ncuando vos tuve en mis brazos,\nno vos supe servir, no;\ny agora que os serviría\nno vos puedo haber, no.\n\n—Vuestra fue la culpa, amigo,\nvuestra fue, que mía no;\nenviátesme una carta\ncon un vuestro servidor,\ny en lugar de recaudar\nél dijera otra razón:\nque érades casado, amigo,\nallá en tierras de León;\nque tenéis mujer hermosa\ny hijos como una flor.\n\n—Quien os lo dijo, señora,\nno vos dijo verdad, no;\nque yo nunca entré en Castilla\nni allá en tierras de León,\nsino cuando era pequeño,\nque no sabía de amor.",
