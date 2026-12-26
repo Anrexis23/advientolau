@@ -359,6 +359,24 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 15) {
+    return {
+      day,
+      title: "Día 15",
+      blocks: [
+        {
+          image: "dia15.png",
+          caption: "Long Doge Challenge es un juego gratis y sin sentido que convierte a un Doge pixelado en un perro interminable: haces scroll hacia abajo, el doge se estira cada vez más y tú vas juntando «wows». Tiene rarezas como los «LARGE wows», los wows arcoíris, los modos DogePrime y FibonacciDoge, y 100 «Secret Wows» escondidos por descubrir. No hay que registrarse y funciona directo en el navegador. 🐕✨<br><br>En la captura el doge ya lleva 5 wows y se ve bastante largo 😂",
+          link: { url: "https://longdogechallenge.com/", label: "Jugar Long Doge Challenge" },
+        },
+        {
+          book: true,
+          label: "Poema: Romance del rey moro que perdió Alhama",
+          text: "Anónimo español - c. 1500\n\nPaseábase el rey moro\npor la ciudad de Granada,\ndesde la puerta de Elvira\nhasta la de Vivarrambla.\n«¡Ay de mi Alhama!»\n\nCartas le fueron venidas\nque Alhama era ganada:\nlas cartas echó en el fuego,\ny al mensajero matara.\n«¡Ay de mi Alhama!»\n\nDescabalga de una mula,\ny en un caballo cabalga;\npor el Zacatín arriba\nsubido se había al Alhambra.\n«¡Ay de mi Alhama!»\n\nComo en el Alhambra estuvo,\nal mismo punto mandaba\nque se toquen sus trompetas,\nsus añafiles de plata.\n«¡Ay de mi Alhama!»\n\nY que las cajas de guerra\napriesa toquen al arma,\nporque lo oigan sus moros,\nlos de la Vega y Granada.\n«¡Ay de mi Alhama!»\n\nLos moros que el son oyeron\nque al sangriento Marte llama,\nuno a uno y dos a dos\njuntado se ha gran batalla.\n«¡Ay de mi Alhama!»\n\nAllí habló un moro viejo,\nde esta manera hablara:\n—¿Para qué nos llamas, rey,\npara qué es esta llamada?—\n«¡Ay de mi Alhama!»\n\n—Habéis de saber, amigos,\nuna nueva desdichada:\nque cristianos de braveza\nya nos han ganado Alhama.\n«¡Ay de mi Alhama!»\n\nAllí habló un alfaquí\nde barba crecida y cana:\n—¡Bien se te emplea, buen rey,\nbuen rey, bien se te empleara!\n«¡Ay de mi Alhama!»\n\nMataste los Bencerrajes,\nqu’eran la flor de Granada;\ncogiste los tornadizos\nde Córdoba la nombrada.\n«¡Ay de mi Alhama!»\n\nPor eso mereces, rey,\nuna pena muy doblada:\nque te pierdas tú y el reino,\ny aquí se pierda Granada.—\n«¡Ay de mi Alhama!»",
+        },
+      ],
+    };
+  }
   if (day === 16) {
     return {
       day,
