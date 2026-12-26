@@ -414,6 +414,19 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
       ],
     };
   }
+  if (day === 19) {
+    return {
+      day,
+      title: "Día 19",
+      blocks: [
+        {
+          book: true,
+          label: "Poema: Romance de rosa fresca",
+          text: "Anónimo español - c. 1500\n\n—Rosa fresca, rosa fresca,\ntan garrida y con amor,\ncuando vos tuve en mis brazos,\nno vos supe servir, no;\ny agora que os serviría\nno vos puedo haber, no.\n\n—Vuestra fue la culpa, amigo,\nvuestra fue, que mía no;\nenviátesme una carta\ncon un vuestro servidor,\ny en lugar de recaudar\nél dijera otra razón:\nque érades casado, amigo,\nallá en tierras de León;\nque tenéis mujer hermosa\ny hijos como una flor.\n\n—Quien os lo dijo, señora,\nno vos dijo verdad, no;\nque yo nunca entré en Castilla\nni allá en tierras de León,\nsino cuando era pequeño,\nque no sabía de amor.",
+        },
+      ],
+    };
+  }
   if (day === 24) {
     return {
       day,
