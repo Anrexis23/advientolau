@@ -461,6 +461,9 @@ const DAYS = Array.from({ length: 24 }, (_, i) => {
           link: { url: "https://puginarug.com/", label: "Abrir Pug in a Rug" },
         },
         {
+          certificate: true,
+        },
+        {
           book: true,
           label: "Poema: Romance de rosa fresca",
           text: "Anónimo español - c. 1500\n\n—Rosa fresca, rosa fresca,\ntan garrida y con amor,\ncuando vos tuve en mis brazos,\nno vos supe servir, no;\ny agora que os serviría\nno vos puedo haber, no.\n\n—Vuestra fue la culpa, amigo,\nvuestra fue, que mía no;\nenviátesme una carta\ncon un vuestro servidor,\ny en lugar de recaudar\nél dijera otra razón:\nque érades casado, amigo,\nallá en tierras de León;\nque tenéis mujer hermosa\ny hijos como una flor.\n\n—Quien os lo dijo, señora,\nno vos dijo verdad, no;\nque yo nunca entré en Castilla\nni allá en tierras de León,\nsino cuando era pequeño,\nque no sabía de amor.",
@@ -784,6 +787,18 @@ function renderBlock(b, day) {
         <span class="heart-final-shine">✨</span>
       </button>
       ${b.hint ? `<span class="heart-final-hint">${b.hint}</span>` : ""}
+    </div>`;
+  }
+  if (b.certificate) {
+    return `<div class="modal-block">
+      <button class="certificate-badge" type="button" aria-label="Ver certificado de Lau por ser la más cute" onclick="openCertificate(this)">
+        <span class="certificate-badge-seal" aria-hidden="true">★</span>
+        <span class="certificate-badge-copy">
+          <span class="certificate-badge-kicker">Certificado oficial · Wabi</span>
+          <span class="certificate-badge-title">Lau es la Más Cute</span>
+          <span class="certificate-badge-hint">Toca para ver el diploma ★</span>
+        </span>
+      </button>
     </div>`;
   }
   if (b.bookLink) {
@@ -1238,6 +1253,34 @@ rewardModal.addEventListener("click", (e) => {
   }
 });
 
+// Certificado de la Más Cute (Día 19)
+const certificateModal = document.getElementById("certificateModal");
+const certificateSeal = certificateModal.querySelector(".certificate-seal");
+
+function openCertificate(btn) {
+  if (btn) {
+    const r = btn.getBoundingClientRect();
+    lanzarCorazones(r.left + r.width / 2, r.top + r.height / 2, 12);
+  }
+  certificateModal.classList.add("open");
+  certificateModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  const sr = certificateSeal.getBoundingClientRect();
+  lanzarDestellos(sr.left + sr.width / 2, sr.top + sr.height / 2, 16);
+}
+
+function closeCertificate() {
+  certificateModal.classList.remove("open");
+  certificateModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = modal.classList.contains("open") ? "hidden" : "";
+}
+
+certificateModal.addEventListener("click", (e) => {
+  if (e.target.matches("[data-close-certificate]") || e.target.classList.contains("modal-backdrop")) {
+    closeCertificate();
+  }
+});
+
 // Estampilla descargable
 const stampModal = document.getElementById("stampModal");
 const stampImage = document.getElementById("stampImage");
@@ -1273,7 +1316,8 @@ modal.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    if (rewardModal.classList.contains("open")) closeReward();
+    if (certificateModal.classList.contains("open")) closeCertificate();
+    else if (rewardModal.classList.contains("open")) closeReward();
     else if (stampModal.classList.contains("open")) closeStamp();
     else if (challengeModal.classList.contains("open")) closeChallenge();
     else if (cipherModal.classList.contains("open")) closeCipher();
