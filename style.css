@@ -1047,6 +1047,80 @@ main {
 	text-align: center;
 }
 
+/* Botón de corazón dorado (Día 24) */
+.heart-block {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.35rem;
+	margin-top: 0.4rem;
+}
+.heart-final-btn {
+	position: relative;
+	width: 122px;
+	height: 110px;
+	padding: 0;
+	border: none;
+	background: transparent;
+	cursor: pointer;
+	animation: heartFinalGlow 1.9s ease-in-out infinite;
+	transition: transform 0.2s ease;
+}
+.heart-final-btn::before,
+.heart-final-btn::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	width: 61px;
+	height: 98px;
+	border-radius: 61px 61px 0 0;
+	background: linear-gradient(145deg, #fff6c9 0%, #f0d58a 28%, #bea35c 62%, #8f7030 100%);
+}
+.heart-final-btn::before {
+	left: 61px;
+	transform: rotate(-45deg);
+	transform-origin: 0 100%;
+}
+.heart-final-btn::after {
+	left: 0;
+	transform: rotate(45deg);
+	transform-origin: 100% 100%;
+	background: linear-gradient(215deg, #fff6c9 0%, #f0d58a 28%, #bea35c 62%, #8f7030 100%);
+}
+.heart-final-shine {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 2rem;
+	transform: translateY(6px);
+	filter: drop-shadow(0 0 6px rgba(255,255,255,0.9));
+	pointer-events: none;
+}
+.heart-final-btn:hover {
+	transform: scale(1.08);
+}
+.heart-final-btn:active {
+	transform: scale(0.96);
+}
+.heart-final-btn:focus-visible {
+	outline: 3px solid var(--gold-dark);
+	outline-offset: 6px;
+	border-radius: 50%;
+}
+.heart-final-hint {
+	font-family: "Castoro", serif;
+	font-size: 0.98rem;
+	color: var(--gold-dark);
+	letter-spacing: 0.02em;
+}
+@keyframes heartFinalGlow {
+	0%, 100% { filter: drop-shadow(0 0 10px rgba(240,213,138,0.8)) drop-shadow(0 8px 16px rgba(0,0,0,0.28)); }
+	50% { filter: drop-shadow(0 0 22px rgba(255,233,168,1)) drop-shadow(0 10px 20px rgba(0,0,0,0.3)); }
+}
+
 /* Estampilla coleccionable */
 .stamp-btn {
 	width: 100%;
